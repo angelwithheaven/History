@@ -29,6 +29,34 @@
       line-height: 1.65;
     }
 
+    /* 강의 제목 옆으로 흘러가는 마키 애니메이션 */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .marquee-track {
+      display: inline-block;
+      white-space: nowrap;
+      animation: marqueeScroll 16s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* 검색 결과 5초 하이라이팅 */
+    @keyframes searchHighlightFade {
+      0% { background-color: #FFF176; box-shadow: 0 0 0 2px #FBC02D; }
+      80% { background-color: #FFF59D; box-shadow: 0 0 0 1px #FBC02D; }
+      100% { background-color: transparent; box-shadow: none; }
+    }
+
+    .search-highlight-5s {
+      animation: searchHighlightFade 5s ease-out forwards;
+      border-radius: 2px;
+    }
+
     /* 2008년식 광택 그라데이션 & 입체 테두리 */
     .header-glossy {
       background: linear-gradient(180deg, #0E4B8C 0%, #063161 52%, #04254B 100%);
@@ -156,7 +184,7 @@
       border: 1px solid #005500;
     }
 
-    /* 윈도우 XP / IE7 스타일 팝업 창 */
+    /* 윈도우 XP 스타일 팝업 창 */
     .xp-window {
       border: 3px solid #0054E3;
       border-top-left-radius: 6px;
@@ -181,19 +209,17 @@
       background: linear-gradient(180deg, #FF8E78 0%, #EB462B 100%);
     }
 
-    /* 평가원 시험지 스타일 */
+    /* 평가원 시험지 스타일 (까만 구분선 제거) */
     .exam-sheet {
       background-color: #FFFFFF;
-      border: 2px solid #222222;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      border: 1px solid #CCCCCC;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
     }
     .exam-bogi-box {
-      border: 1px solid #333333;
+      border: 1px solid #555555;
       background-color: #FFFFFF;
-      position: relative;
     }
 
-    /* 스크롤바 2008 느낌 */
     ::-webkit-scrollbar {
       width: 10px;
       height: 10px;
@@ -210,7 +236,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <!-- 최상단 유틸리티 바 (2008 포털 표준 - 클릭 시 XP/IE 새 창 팝업 호출) -->
+  <!-- 최상단 유틸리티 바 -->
   <div class="w-full bg-[#EFEFEF] border-b border-[#D4D4D4] text-[11px] text-[#666666]">
     <div class="max-w-[1000px] mx-auto px-2 py-1 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center space-x-2">
@@ -233,7 +259,7 @@
     </div>
   </div>
 
-  <!-- 메인 헤더 (로고 & 2008 검색창) -->
+  <!-- 메인 헤더 (로고 & 검색창) -->
   <header class="w-full bg-white border-b border-[#CCCCCC]">
     <div class="max-w-[1000px] mx-auto px-2 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
       <!-- 브랜드 로고 -->
@@ -253,7 +279,7 @@
         </div>
       </div>
 
-      <!-- 2008 스타일 검색창 -->
+      <!-- 검색창 (인기검색어 삭제됨) -->
       <div class="w-full md:w-auto flex flex-col items-end">
         <form onsubmit="handleSearch(event)" class="flex items-center border-2 border-[#0E4B8C] bg-white">
           <select id="searchScope" class="text-[11px] bg-[#F7F7F7] border-r border-[#CCCCCC] px-1.5 py-1.5 text-[#333333] outline-none">
@@ -263,47 +289,34 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="예: 대일전쟁, 나가사키, 1970 국호변경"
+            placeholder="연표·조약 키워드 입력"
             class="px-2 py-1 text-[12px] w-48 sm:w-56 outline-none"
           />
           <button type="submit" class="header-glossy text-white font-bold px-3 py-1.5 text-[12px] hover:opacity-95">
             검색
           </button>
         </form>
-        <div class="text-[11px] text-[#666666] mt-1 flex flex-wrap gap-1.5">
-          <span class="text-[#0E4B8C] font-bold">인기검색어:</span>
-          <button onclick="quickSearch('광무개혁')" class="hover:underline">광무개혁(1897)</button>
-          <span>|</span>
-          <button onclick="quickSearch('독도')" class="hover:underline">독도귀속확인조약</button>
-          <span>|</span>
-          <button onclick="quickSearch('나가사키')" class="hover:underline">나가사키양도·반환</button>
-          <span>|</span>
-          <button onclick="quickSearch('1970')" class="hover:underline">1970민주화</button>
-        </div>
       </div>
     </div>
 
-    <!-- 메인 GNB 인덱스 메뉴 바 (각 클릭 시 독립 화면만 전환 표시) -->
+    <!-- 메인 GNB 메뉴 바 (앞 넘버링 제거, '인강 강의실'에 (판서, 10강) 제거, 우측 안내 문구 삭제) -->
     <nav class="nav-bar-2008 w-full text-white font-bold text-[13px]">
       <div class="max-w-[1000px] mx-auto flex flex-wrap">
         <button onclick="switchView('classroom')" id="nav-classroom" class="nav-item-2008 nav-item-active px-4 py-2.5 flex items-center space-x-1.5">
-          <span>① 인강 강의실 (판서 · 10강)</span>
+          <span>인강 강의실</span>
           <span class="badge-hot">HOT</span>
         </button>
         <button onclick="switchView('timeline')" id="nav-timeline" class="nav-item-2008 px-4 py-2.5 flex items-center space-x-1.5">
-          <span>② 핵심 연표 · 6대 조약정리</span>
+          <span>핵심 연표 · 6대 조약정리</span>
           <span class="badge-new">NEW</span>
         </button>
         <button onclick="switchView('exam')" id="nav-exam" class="nav-item-2008 px-4 py-2.5 flex items-center space-x-1.5">
-          <span>③ 실전 5지선다 모의고사</span>
+          <span>실전 5지선다 모의고사</span>
         </button>
         <button onclick="switchView('qna')" id="nav-qna" class="nav-item-2008 px-4 py-2.5 flex items-center space-x-1.5">
-          <span>④ 수강생 Q&amp;A 게시판</span>
+          <span>수강생 Q&amp;A 게시판</span>
           <span id="qnaCountBadge" class="bg-[#FFE566] text-[#04254B] text-[10px] px-1.5 rounded-[2px] font-extrabold">5</span>
         </button>
-        <div class="ml-auto hidden lg:flex items-center px-3 text-[11px] text-[#FFE566] font-normal">
-          ※ 상단 메뉴 클릭 시 해당 학습관 화면으로 단독 전환됩니다.
-        </div>
       </div>
     </nav>
   </header>
@@ -319,17 +332,17 @@
     </div>
   </div>
 
-  <!-- 메인 컨테이너 (1000px 고정형 포털 그리드 / 각 인덱스 뷰 단독 렌더링) -->
+  <!-- 메인 컨테이너 -->
   <main class="max-w-[1000px] w-full mx-auto px-2 py-3 flex-1">
 
     <!-- ===================================================================== -->
-    <!-- VIEW 1: [인강 강의실 (판서)] - 초기 접속 시 기본 화면 -->
+    <!-- VIEW 1: [인강 강의실] -->
     <!-- ===================================================================== -->
     <div id="view-classroom" class="space-y-3">
       <!-- 상단 브레드크럼 -->
       <div class="box-2008 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="text-[11px] text-[#666666]">
-          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">① 인강 강의실 (1800~2008 총 10강 완성반)</strong>
+          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">인강 강의실 (1800~2008 총 10강 완성반)</strong>
         </div>
         <div class="flex items-center space-x-2 text-[11px]">
           <span class="badge-free">전 강좌 무료 맛보기</span>
@@ -342,18 +355,19 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
         <!-- 좌측 8칸: 2008 아쿠아플레이어 칠판 판서 화면 -->
         <div class="lg:col-span-8 box-2008 p-2.5 flex flex-col justify-between">
-          <!-- 플레이어 상단 바 -->
+          <!-- 플레이어 상단 바 (옆으로 흘러가는 효과 적용) -->
           <div class="bg-[#2B2B2B] text-white px-3 py-1.5 flex items-center justify-between border border-[#111111]">
-            <div class="flex items-center space-x-2 truncate">
-              <span class="bg-[#FF6600] text-white text-[10px] font-bold px-1.5 py-0.5">AquaPlayer v2.8</span>
-              <span id="playerTitle" class="font-bold text-[12px] truncate">제1강. 정조 승하와 문효세자(순조)의 즉위 (1800~1860)</span>
+            <div class="flex items-center space-x-2 flex-1 min-w-0 mr-2">
+              <span class="bg-[#FF6600] text-white text-[10px] font-bold px-1.5 py-0.5 shrink-0">AquaPlayer v2.8</span>
+              <div class="overflow-hidden flex-1">
+                <span id="playerTitle" class="marquee-track font-bold text-[12px]">제1강. 정조 승하와 문효세자(순조)의 즉위 (1800~1860)</span>
+              </div>
             </div>
             <span class="text-[11px] text-[#BBBBBB] shrink-0">고화질(720kbps)</span>
           </div>
 
-          <!-- 칠판 강의 판서 영역 -->
+          <!-- 칠판 강의 판서 영역 (우측 상단 푸른 글씨 삭제됨) -->
           <div class="blackboard-bg p-4 sm:p-5 min-h-[320px] flex flex-col justify-between relative select-none">
-            <!-- 칠판 헤더 -->
             <div class="flex items-start justify-between border-b border-[#3A6651] pb-2">
               <div>
                 <span id="boardTag" class="inline-block bg-[#FFE566] text-[#10261C] font-bold text-[11px] px-1.5 py-0.5 mb-1">제1강 핵심판서</span>
@@ -361,18 +375,12 @@
                   1800년 정조 승하와 문효세자(순조)의 즉위
                 </h2>
               </div>
-              <div class="text-right text-[11px] chalk-blue hidden sm:block shrink-0 ml-2">
-                <div>제국에듀 한국사 1타</div>
-                <div class="font-bold">차경원 선생님</div>
-              </div>
             </div>
 
-            <!-- 칠판 판서 본문 -->
             <div id="boardContent" class="my-3 space-y-2.5 text-[13px] sm:text-[14px] chalk-white font-malgun leading-relaxed">
               <!-- JS 동적 삽입 -->
             </div>
 
-            <!-- 칠판 하단 출제 포인트 & 재생 상태 -->
             <div class="bg-[#0D1F17]/95 border border-[#355E4B] px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div class="text-[12px] chalk-yellow font-bold">
                 ★ 수능·내신 출제 포인트: <span id="boardExamTip" class="chalk-white font-normal"></span>
@@ -391,7 +399,6 @@
               <button onclick="nextChapter()" class="btn-2008-gray px-2 py-1 text-[11px] font-bold">다음강 ▶</button>
             </div>
 
-            <!-- 진행 막대 -->
             <div class="hidden sm:flex items-center space-x-2 flex-1 mx-3">
               <div class="w-full bg-[#CCCCCC] h-2.5 border border-[#999999] overflow-hidden">
                 <div id="progressBar" class="bg-[#FF6600] h-full w-[10%] transition-all duration-300"></div>
@@ -399,7 +406,6 @@
               <span id="speedDisplay" class="text-[11px] font-bold text-[#0E4B8C] shrink-0">1.0x</span>
             </div>
 
-            <!-- 배속 선택 -->
             <div class="flex items-center space-x-1 text-[11px]">
               <span class="text-[#555555] font-bold mr-0.5">배속:</span>
               <button onclick="setSpeed('1.0x')" class="speed-btn btn-2008-orange px-1.5 py-0.5 font-bold" data-speed="1.0x">1.0</button>
@@ -410,7 +416,7 @@
             </div>
           </div>
 
-          <!-- 강사 코멘트 박스 (강의마다 고유 코멘트 연동) -->
+          <!-- 강사 코멘트 박스 -->
           <div class="mt-2.5 bg-[#F8FAFD] border border-[#D4DFEE] p-3 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
             <div class="flex items-center space-x-3">
               <div class="w-12 h-12 bg-[#0E4B8C] border border-[#072B52] flex items-center justify-center shrink-0">
@@ -469,10 +475,9 @@
             </table>
 
             <div class="p-2 bg-[#FAFAFA] border-b border-[#CCCCCC] text-[11px] font-bold text-[#555555]">
-              ▼ 강의를 선택하면 좌측 칠판 판서가 즉시 바뀝니다.
+              ▼ 제1강부터 제10강까지 시대순으로 배치된 강의 목록입니다.
             </div>
 
-            <!-- 10강 목차 리스트 -->
             <ul id="chapterList" class="divide-y divide-[#EAEAEA] max-h-[300px] overflow-y-auto">
               <!-- JS로 렌더링 -->
             </ul>
@@ -491,12 +496,12 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 2: [핵심 연표 · 6대 조약정리] - 전용 화면 -->
+    <!-- VIEW 2: [핵심 연표 · 6대 조약정리] -->
     <!-- ===================================================================== -->
     <div id="view-timeline" class="hidden space-y-3">
       <div class="box-2008 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="text-[11px] text-[#666666]">
-          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">② 핵심 연표 · 6대 조약·협정 총정리관</strong>
+          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">핵심 연표 · 6대 조약·협정 총정리관</strong>
         </div>
         <div class="flex items-center space-x-1.5">
           <button onclick="switchSubNote('all')" id="subbtn-all" class="btn-2008-blue px-2.5 py-1 text-[11px] font-bold">전체 보기(연표+조약)</button>
@@ -513,7 +518,7 @@
               ★ 시험 직전 필수 암기! 1895~1945 주요 6대 조약 · 협정 총정리표
             </h2>
             <p class="text-[11px] text-[#555555] mt-0.5">
-              서양 국가와의 첫 조약(1895)부터 나가사키 영유권 변동(1915 양도 → 1945 반환)까지 연도순으로 완벽 정리했습니다.
+              서양 국가와의 첫 조약(1895)부터 나가사키 영유권 변동(1915 양도 → 1945 반환)까지 연도순으로 정리했습니다.
             </p>
           </div>
           <span class="badge-hot shrink-0">출제율 100%</span>
@@ -526,11 +531,11 @@
                 <th class="py-2 px-2 border-r border-[#2A6FB8] w-16">연도</th>
                 <th class="py-2 px-3 border-r border-[#2A6FB8] w-60">조약 · 협정 명칭</th>
                 <th class="py-2 px-2 border-r border-[#2A6FB8] w-36">체결 당사국</th>
-                <th class="py-2 px-3 text-left">주요 조항 및 역사적 의의 (시험 출제 포인트)</th>
+                <th class="py-2 px-3 text-left">주요 조항 및 역사적 의의</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#CCCCCC]">
-              <tr class="hover:bg-[#F7FAFF]">
+            <tbody id="treatyTableBody" class="divide-y divide-[#CCCCCC]">
+              <tr class="treaty-searchable hover:bg-[#F7FAFF]">
                 <td class="py-2.5 px-2 text-center font-bold text-[#0E4B8C] bg-[#F9F9F9] border-r border-[#CCCCCC]">1895년</td>
                 <td class="py-2.5 px-3 font-bold text-[#111111] border-r border-[#CCCCCC]">
                   청일전쟁 종전 및 동아시아 영토 조정 조약
@@ -543,7 +548,7 @@
                   <div>• <strong>조선의 만주 지역 영향력 인정</strong> 및 동아시아 새로운 세력 균형 확립</div>
                 </td>
               </tr>
-              <tr class="hover:bg-[#F7FAFF]">
+              <tr class="treaty-searchable hover:bg-[#F7FAFF]">
                 <td class="py-2.5 px-2 text-center font-bold text-[#0E4B8C] bg-[#F9F9F9] border-r border-[#CCCCCC]">1900년</td>
                 <td class="py-2.5 px-3 font-bold text-[#111111] border-r border-[#CCCCCC]">
                   대한제국·일본 강화조약
@@ -555,7 +560,7 @@
                   <div>• 배상금과 일본의 산업화 기반을 매개로 서양 선진 기술 본격 유입 (지원국 러시아는 나가사키 점유)</div>
                 </td>
               </tr>
-              <tr class="hover:bg-[#F7FAFF]">
+              <tr class="treaty-searchable hover:bg-[#F7FAFF]">
                 <td class="py-2.5 px-2 text-center font-bold text-[#0E4B8C] bg-[#F9F9F9] border-r border-[#CCCCCC]">1900년</td>
                 <td class="py-2.5 px-3 font-bold text-[#111111] border-r border-[#CCCCCC]">
                   독도 귀속 확인 조약
@@ -567,18 +572,18 @@
                   <div>• 독도에 대한 양국의 영유권 분쟁을 공식 종결함</div>
                 </td>
               </tr>
-              <tr class="hover:bg-[#F7FAFF]">
+              <tr class="treaty-searchable hover:bg-[#F7FAFF]">
                 <td class="py-2.5 px-2 text-center font-bold text-[#0E4B8C] bg-[#F9F9F9] border-r border-[#CCCCCC]">1915년</td>
                 <td class="py-2.5 px-3 font-bold text-[#111111] border-r border-[#CCCCCC]">
                   대한제국·러시아 불가침 협정
                 </td>
                 <td class="py-2.5 px-2 text-center border-r border-[#CCCCCC]">대한제국 · 러시아</td>
                 <td class="py-2.5 px-3 space-y-1">
-                  <div>• 제1차 세계 대전(WW1) 연합국 지원 국면 속에서 양국 동맹 및 상호 불가침·평화 확인</div>
+                  <div>• 제1차 세계대전 연합국 지원 국면 속에서 양국 동맹 및 상호 불가침·평화 확인</div>
                   <div>• 만주 지역의 국경과 양국의 영향권을 공식 조정함</div>
                 </td>
               </tr>
-              <tr class="hover:bg-[#F7FAFF]">
+              <tr class="treaty-searchable hover:bg-[#F7FAFF]">
                 <td class="py-2.5 px-2 text-center font-bold text-[#0E4B8C] bg-[#F9F9F9] border-r border-[#CCCCCC]">1915년</td>
                 <td class="py-2.5 px-3 font-bold text-[#111111] border-r border-[#CCCCCC]">
                   동아시아 영토 및 해상권 조정 협정
@@ -591,7 +596,7 @@
                   <div>• 동아시아 해상 교역 및 항로 이용에 관한 권리 조정</div>
                 </td>
               </tr>
-              <tr class="hover:bg-[#F7FAFF]">
+              <tr class="treaty-searchable hover:bg-[#F7FAFF]">
                 <td class="py-2.5 px-2 text-center font-bold text-[#0E4B8C] bg-[#F9F9F9] border-r border-[#CCCCCC]">1945년</td>
                 <td class="py-2.5 px-3 font-bold text-[#111111] border-r border-[#CCCCCC]">
                   나가사키 반환 및 동아시아 전후 처리 협정
@@ -599,7 +604,7 @@
                 </td>
                 <td class="py-2.5 px-2 text-center border-r border-[#CCCCCC]">대한제국 · 일본</td>
                 <td class="py-2.5 px-3 space-y-1">
-                  <div>• 제2차 세계 대전(WW2) 종전 후 연합국 전후 질서 및 <strong>일본의 민주화 조건</strong> 하에 나가사키를 일본에 반환</div>
+                  <div>• 제2차 세계대전 종전 후 연합국 전후 질서 및 <strong>일본의 민주화 조건</strong> 하에 나가사키를 일본에 반환</div>
                   <div>• <strong>나가사키 내 한국계 주민의 권리와 문화적 자산을 보호</strong>하도록 명문화</div>
                   <div>• 전후 양국의 영토 및 외교 관계를 정리하고 평화 관계 회복을 규정함</div>
                 </td>
@@ -609,7 +614,7 @@
         </div>
       </div>
 
-      <!-- 시대별 핵심 연표 섹션 -->
+      <!-- 시대별 핵심 연표 섹션 ('전체' 필터 버튼 삭제됨) -->
       <div id="eraSection" class="box-2008 p-3 sm:p-4 space-y-3">
         <div class="bg-[#F2F6FC] border border-[#C6D8F0] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -621,8 +626,7 @@
             </p>
           </div>
           <div class="flex flex-wrap gap-1 text-[11px]">
-            <button onclick="filterEra('all')" class="era-filter-btn btn-2008-blue px-2 py-1 font-bold" data-era="all">전체</button>
-            <button onclick="filterEra('1')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="1">1800~1890</button>
+            <button onclick="filterEra('1')" class="era-filter-btn btn-2008-blue px-2 py-1 font-bold" data-era="1">1800~1890</button>
             <button onclick="filterEra('2')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="2">1890~1900</button>
             <button onclick="filterEra('3')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="3">1905~1920</button>
             <button onclick="filterEra('4')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="4">1920~1945</button>
@@ -638,58 +642,47 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 3: [실전 5지선다 모의고사] - 평가원 시험지 스타일 전용 화면 -->
+    <!-- VIEW 3: [실전 5지선다 모의고사] - 까만 구분선 제거, 1·4 / 2·5 / 3·6 정렬 -->
     <!-- ===================================================================== -->
     <div id="view-exam" class="hidden space-y-3">
       <div class="box-2008 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="text-[11px] text-[#666666]">
-          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">③ 2008학년도 실전 대비 5지선다 모의고사</strong>
-        </div>
-        <div class="flex items-center space-x-2 text-[11px]">
-          <span>문항수: <strong>총 7문항 (문항당 3점 / 21점 만점, 백분율 환산)</strong></span>
+          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">2008학년도 실전 대비 5지선다 모의고사</strong>
         </div>
       </div>
 
       <!-- 평가원 스타일 시험지 헤더 -->
       <div class="exam-sheet p-4 sm:p-6">
-        <div class="border-b-2 border-[#111111] pb-3 mb-4">
-          <div class="flex items-center justify-between text-[12px] font-exam font-bold text-[#222222] mb-1">
+        <div class="border-b border-[#CCCCCC] pb-3 mb-5">
+          <div class="flex items-center justify-between text-[12px] font-exam font-bold text-[#333333] mb-1">
             <span>2008학년도 제국에듀 전국연합학력평가 대비 모의고사</span>
-            <span class="border border-[#111111] px-2 py-0.5 text-[11px]">제 4 교시</span>
+            <span class="border border-[#CCCCCC] px-2 py-0.5 text-[11px]">제 4 교시</span>
           </div>
           <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <h2 class="text-[22px] sm:text-[26px] font-exam font-extrabold tracking-tight text-[#111111]">
-              사회탐구 영역 (한국근현대사 : 1800~2008)
+              한국사 영역
             </h2>
             <div class="flex items-center space-x-2 text-[12px] font-exam">
-              <span class="border border-[#333333] px-2 py-1 bg-[#F9F9F9]">성명: <strong id="examUserName">예비09학번</strong></span>
-              <span class="border border-[#333333] px-2 py-1 bg-[#F9F9F9]">수험번호: <strong>2008-1897</strong></span>
+              <span class="border border-[#CCCCCC] px-2 py-1 bg-[#F9F9F9]">성명: <strong id="examUserName">예비09학번</strong></span>
+              <span class="border border-[#CCCCCC] px-2 py-1 bg-[#F9F9F9]">수험번호: <strong>2008-1897</strong></span>
             </div>
           </div>
         </div>
 
-        <!-- 채점 결과 및 등급컷 요약 배너 (채점 후 표시) -->
-        <div id="examResultSummary" class="hidden mb-5 border-2 border-[#0E4B8C] bg-[#F2F6FC] p-3.5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#BFD5F2] pb-2 mb-2">
-            <div class="text-[15px] font-bold text-[#0E4B8C] font-malgun">
-              ▣ 채점 결과: <span id="examScoreText" class="text-[#D91E18] text-[18px]"></span>
-            </div>
-            <div id="examGradeBadge" class="bg-[#0E4B8C] text-white px-3 py-1 font-bold text-[12px]">
-              예상 등급: 1등급
-            </div>
-          </div>
-          <div class="text-[11px] text-[#444444]">
-            [2008 제국에듀 실시간 추정 등급컷] 1등급: 90점 이상 | 2등급: 80점 이상 | 3등급: 70점 이상 | 4등급: 55점 이상
+        <!-- 채점 결과 배너 (맞춘 문항 수만 표시, 등급/등급컷 삭제됨) -->
+        <div id="examResultSummary" class="hidden mb-5 border border-[#0E4B8C] bg-[#F2F6FC] p-3.5">
+          <div class="text-[15px] font-bold text-[#0E4B8C] font-malgun">
+            ▣ 채점 결과: <span id="examScoreText" class="text-[#D91E18] text-[17px]"></span>
           </div>
         </div>
 
-        <!-- 2단 평가원 시험지 본문 -->
-        <div id="examQuestionsGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-6 font-exam">
-          <!-- JS로 7문항 렌더링 -->
+        <!-- 1·4 / 2·5 / 3·6 행 단위 정렬 그리드 (까만 구분선 없음) -->
+        <div id="examQuestionsGrid" class="space-y-7 font-exam">
+          <!-- JS로 1·4 / 2·5 / 3·6 렌더링 -->
         </div>
 
         <!-- 시험지 하단 제출/초기화 버튼 -->
-        <div class="mt-6 pt-4 border-t-2 border-[#111111] flex flex-wrap items-center justify-center gap-2">
+        <div class="mt-7 pt-4 border-t border-[#CCCCCC] flex flex-wrap items-center justify-center gap-2">
           <button onclick="gradeExam()" class="btn-2008-orange px-6 py-2.5 font-bold text-[13px]">
             ✔ OMR 답안 제출 및 채점·해설 보기
           </button>
@@ -701,15 +694,12 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- VIEW 4: [수강생 Q&A 게시판] - 익명 처리 및 직접 작성 전용 화면 -->
+    <!-- VIEW 4: [수강생 Q&A 게시판] -->
     <!-- ===================================================================== -->
     <div id="view-qna" class="hidden space-y-3">
       <div class="box-2008 px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div class="text-[11px] text-[#666666]">
-          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">④ 수강생 학습 Q&amp;A 및 수강후기 게시판</strong>
-        </div>
-        <div class="text-[11px] text-[#555555]">
-          ※ 개인정보 보호 정책에 따라 모든 작성자 성명은 <strong>김*수</strong> 형태로 자동 익명 마스킹 처리됩니다.
+          홈 &gt; 사회탐구영역 &gt; 한국근현대사 &gt; <strong class="text-[#0E4B8C]">수강생 학습 Q&amp;A 및 수강후기 게시판</strong>
         </div>
       </div>
 
@@ -721,7 +711,7 @@
               ▣ 차경원 선생님 한국근현대사 질문답변(Q&amp;A) 게시판
             </h2>
             <p class="text-[11px] text-[#555555] mt-0.5">
-              강의 내용이나 연표·조약 관련 궁금한 점을 직접 등록하시면 목록 최상단에 즉시 반영됩니다.
+              학습 중 궁금한 점을 남겨주시면 차경원 선생님 연구실 소속 전문 조교진이 사료와 연표를 대조하여 답변해 드립니다.
             </p>
           </div>
           <button onclick="toggleQuestionForm()" class="btn-2008-orange px-3.5 py-2 text-[12px] font-bold shrink-0">
@@ -729,30 +719,29 @@
           </button>
         </div>
 
-        <!-- 이용자 직접 질문 작성 폼 -->
-        <form id="qnaForm" onsubmit="addNewPost(event)" class="bg-[#FFFDF5] border-2 border-[#E0C98D] p-3.5 space-y-2.5">
+        <!-- 이용자 직접 질문 작성 폼 (마스킹 안내 문구 삭제됨) -->
+        <form id="qnaForm" onsubmit="addNewPost(event)" class="bg-[#FFFDF5] border border-[#E0C98D] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between border-b border-[#EAD9A8] pb-1.5">
             <span class="font-bold text-[#664400] text-[13px]">✍ 학습 질문 직접 작성하기</span>
-            <span class="text-[11px] text-[#8A6300]">* 이름 입력 시 가운데 글자가 자동으로 '*' 처리됩니다 (예: 홍길동 → 홍*동)</span>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
             <div class="sm:col-span-3">
               <label class="block text-[11px] font-bold text-[#555555] mb-1">작성자 이름</label>
-              <input id="qnaAuthor" type="text" required maxlength="10" placeholder="예: 김대한" class="w-full border border-[#CCCCCC] px-2 py-1.5 text-[12px] bg-white" />
+              <input id="qnaAuthor" type="text" required maxlength="10" placeholder="이름 입력" class="w-full border border-[#CCCCCC] px-2 py-1.5 text-[12px] bg-white" />
             </div>
             <div class="sm:col-span-5">
               <label class="block text-[11px] font-bold text-[#555555] mb-1">관련 강좌 선택</label>
               <select id="qnaLectureSelect" class="w-full border border-[#CCCCCC] px-2 py-1.5 text-[12px] bg-white">
                 <option value="제1강">제1강. 정조 승하와 문효세자(순조) 즉위 (1800~1860)</option>
-                <option value="제2강">제2강. 위정척사·동학 탄압과 아편전쟁 충격 (1860~1890)</option>
+                <option value="제2강">제2강. 위정척사·동학 탄압과 제2차 아편전쟁 충격 (1860~1890)</option>
                 <option value="제3강">제3강. 청일전쟁 승리와 최초 서양 조약 (1894~1895)</option>
                 <option value="제4강">제4강. 광무개혁과 대한제국 선포 (1895~1897)</option>
                 <option value="제5강">제5강. 1900년 대일전쟁과 독도 귀속 확인 조약 (1900)</option>
                 <option value="제6강">제6강. 흠정헌법과 근대 내각, 빨리빨리 문화 (1905~1913)</option>
-                <option value="제7강">제7강. WW1 참전 지원과 나가사키 양도 (1914~1920)</option>
+                <option value="제7강">제7강. 제1차 세계대전 참전 지원과 나가사키 양도 (1914~1920)</option>
                 <option value="제8강">제8강. 첫 의회 수립과 동아시아 최초 지하철 (1920~1935)</option>
-                <option value="제9강">제9강. 러대 전쟁과 WW2, 현대 영토 확정 (1935~1945)</option>
+                <option value="제9강">제9강. 러대 전쟁과 제2차 세계대전, 현대 영토 확정 (1935~1945)</option>
                 <option value="제10강">제10강. 군부 집권, 1970 민주화와 2008 대한민국 (1950~2008)</option>
               </select>
             </div>
@@ -832,7 +821,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- 2008 윈도우 XP / 인터넷 익스플로러 팝업 창 모달 시스템 -->
+  <!-- 2008 윈도우 XP 팝업 창 모달 시스템 (Microsoft Internet Explorer 문구/닫기 버튼 삭제) -->
   <!-- ===================================================================== -->
   <div id="xpModalOverlay" class="hidden fixed inset-0 bg-black/45 z-50 flex items-center justify-center p-3">
     <div class="xp-window w-full max-w-[440px] overflow-hidden">
@@ -840,12 +829,12 @@
       <div class="xp-titlebar px-2.5 py-1.5 flex items-center justify-between select-none">
         <div class="flex items-center space-x-1.5">
           <span class="inline-block w-3.5 h-3.5 bg-white text-[#0053EE] font-extrabold text-[10px] text-center leading-3.5 rounded-[1px]">e</span>
-          <span id="xpModalTitle" class="font-bold text-[12px] tracking-tight">제국에듀(JEGUK EDU) - Microsoft Internet Explorer</span>
+          <span id="xpModalTitle" class="font-bold text-[12px] tracking-tight">제국에듀(JEGUK EDU)</span>
         </div>
-        <button onclick="closePopupWindow()" class="xp-close-btn px-1.5 py-0.5 text-[11px]" title="창 닫기">X</button>
+        <button onclick="closePopupWindow()" class="xp-close-btn px-1.5 py-0.5 text-[11px]" title="닫기">✕</button>
       </div>
 
-      <!-- IE 주소창 느낌 바 -->
+      <!-- 주소창 바 -->
       <div class="bg-[#F1EFE2] border-b border-[#ACA899] px-2.5 py-1 flex items-center space-x-1.5 text-[11px] text-[#555555]">
         <span>주소(D):</span>
         <div id="xpModalUrl" class="bg-white border border-[#7F9DB9] px-2 py-0.5 flex-1 text-[#222222] truncate">
@@ -860,9 +849,20 @@
     </div>
   </div>
 
+  <!-- 검색 결과 없음 3초 자동 소멸 팝업 (가위표 ✕ 눌러도 즉시 닫힘) -->
+  <div id="noSearchToast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 xp-window w-[300px] overflow-hidden">
+    <div class="xp-titlebar px-2.5 py-1 flex items-center justify-between select-none">
+      <span class="font-bold text-[11px]">검색 안내</span>
+      <button onclick="hideNoSearchToast()" class="xp-close-btn px-1.5 py-0.2 text-[10px]" title="닫기">✕</button>
+    </div>
+    <div class="bg-white px-4 py-3 text-center text-[12px] font-bold text-[#222222]">
+      검색 결과가 없습니다
+    </div>
+  </div>
+
   <script>
     // =========================================================================
-    // 1. 10강 세분화 강의 데이터 (일어난 사실 중심으로 서술)
+    // 1. 10강 세분화 강의 데이터 (제4강 황제 고종의 면모에서 야사 내용 제거)
     // =========================================================================
     const lectures = [
       {
@@ -928,10 +928,10 @@
           "<span class='chalk-yellow font-bold'>[1895년 이후 교류 확대]</span> 지식인 사회가 <strong>러시아와 본격 교류</strong>하며 서양 문물을 수용함",
           "<span class='chalk-blue font-bold'>[학문의 근대화]</span> 천문학, 의학 등 근대 학문 연구가 본격적으로 시작됨",
           "<span class='chalk-pink font-bold'>[1897년 광무개혁 · 대한제국]</span> 광무개혁을 단행하고 국호를 <strong>'대한제국'</strong>으로 선포, <strong>고종이 첫 황제로 즉위</strong>",
-          "<span class='chalk-yellow font-bold'>[황제 고종의 면모]</span> 급진적 근대화를 추구한 실험적이고 공격적인 군주로 평가받으며, 개혁에 반대한 신하들을 <strong>미국으로 유배 보냈다는 야사</strong>가 전해짐"
+          "<span class='chalk-yellow font-bold'>[황제 고종의 면모]</span> 급진적 근대화를 추구한 실험적이고 공격적인 군주로 평가받음"
         ],
         tip: "1897년 광무개혁을 이끈 고종은 급진적·공격적 근대화를 추진한 실험적 군주로 평가받습니다!",
-        comment: "\"개혁에 반대한 신하들을 미국으로 유배 보냈다는 야사가 전해질 만큼 1897년 고종의 근대화 추진은 대담했습니다!\""
+        comment: "\"1897년 광무개혁을 주도한 고종은 급진적 근대화를 추구한 실험적 군주였고, 개혁에 반대한 신하들을 미국으로 유배 보냈다는 야사가 전해질 만큼 대담한 개혁 행보를 보였습니다!\""
       },
       {
         id: 5,
@@ -974,9 +974,9 @@
         title: "제1차 세계대전 참전 지원과 나가사키 양도 협정, 순종 즉위",
         duration: "47:05",
         tag: "제7강 핵심판서",
-        heading: "1914년 WW1 연합국 지원, 1915년 나가사키 양도 및 1920년 순종 즉위",
+        heading: "1914년 제1차 세계대전 연합국 지원, 1915년 나가사키 양도 및 1920년 순종 즉위",
         bullets: [
-          "<span class='chalk-yellow font-bold'>[1914년 WW1 발발]</span> 대한제국과 러시아가 <strong>연합국을 지원</strong>하며 국력이 강화됨",
+          "<span class='chalk-yellow font-bold'>[1914년 제1차 세계대전 발발]</span> 대한제국과 러시아가 <strong>연합국을 지원</strong>하며 국력이 강화됨",
           "<span class='chalk-blue font-bold'>[1915년 대한제국·러시아 불가침 협정]</span> 양국 동맹 재확인, 상호 불가침·평화 및 만주 국경·영향권 조정",
           "<span class='chalk-pink font-bold'>[1915년 동아시아 영토·해상권 조정 협정]</span> 대한제국·영국·러시아 체결 → 만주 영향력 조정 속 <strong>러시아 점유 나가사키를 대한제국에 양도</strong>",
           "<span class='chalk-yellow font-bold'>[1920년 순종 즉위]</span> 고종 병사 후 제2대 황제 순종 즉위 → 평등 운동의 일환으로 내각에 사대부 외 <strong>'근대 시민' 대표</strong> 참석 시작"
@@ -1005,17 +1005,17 @@
         id: 9,
         unit: "제9강",
         period: "1935~1945",
-        title: "러대 전쟁 승리와 WW2 참전, 현대 영토 확정 및 나가사키 반환",
+        title: "러대 전쟁 승리와 제2차 세계대전 참전, 현대 영토 확정 및 나가사키 반환",
         duration: "51:25",
         tag: "제9강 핵심판서",
-        heading: "1935년 러대 전쟁부터 1945년 WW2 종전 · 나가사키 반환 협정까지",
+        heading: "1935년 러대 전쟁부터 1945년 제2차 세계대전 종전 · 나가사키 반환 협정까지",
         bullets: [
           "<span class='chalk-yellow font-bold'>[1935년 러대 전쟁]</span> 대한제국 승리로 청 영토 상당수 획득, 황실 지지 기반 형성 및 의회·황실 균형 유지, <strong>여성의 사회 노동 진출 확대</strong>",
-          "<span class='chalk-pink font-bold'>[1939~1940년 WW2]</span> 1939년 중립 유지 → <strong>1940년경 독·러 연합의 러시아 기습 침략</strong>으로 청 영토 상당수를 잃고 참전(<strong>현대 대한민국 영토 확정</strong>)",
+          "<span class='chalk-pink font-bold'>[1939~1940년 제2차 세계대전]</span> 1939년 중립 유지 → <strong>1940년경 독·러 연합의 러시아 기습 침략</strong>으로 청 영토 상당수를 잃고 참전(<strong>현대 대한민국 영토 확정</strong>)",
           "<span class='chalk-blue font-bold'>[1943년 전선 변화]</span> 추축국 일본과 전쟁 돌입(1915년 나가사키 양도 문제 등) 및 러시아의 연합군 합류",
           "<span class='chalk-yellow font-bold'>[1945년 나가사키 반환 협정]</span> 연합국 전후 질서 및 일본 민주화 조건에 따라 나가사키를 일본에 반환하며 <strong>나가사키 내 한국계 주민 권리·문화자산 보호</strong> 규정"
         ],
-        tip: "현대 대한민국의 영토는 1940년경 러시아 침략으로 청 영토를 잃고 WW2에 참전하면서 확정되었습니다!",
+        tip: "현대 대한민국의 영토는 1940년경 러시아 침략으로 청 영토를 잃고 제2차 세계대전에 참전하면서 확정되었습니다!",
         comment: "\"1935년 청 영토 획득과 1940년경 영토 재조정으로 현대 대한민국 영토가 확정되는 흐름을 정확히 잡아주세요!\""
       },
       {
@@ -1030,7 +1030,7 @@
           "<span class='chalk-pink font-bold'>[1950~1960년대 군부]</span> 전쟁 후 여성 가장 증가·민주화 움직임 속 군부와 의회 다수당 결집 → 황실의 실질적 군통수권이 폐지되고 명목상 지위로 재편(황실은 <strong>비밀리에 민주화 지지·자금 조달</strong>)",
           "<span class='chalk-yellow font-bold'>[개발독재 성장]</span> 1950~1960년대 개발독재 체제로 경제가 기하급수적으로 성장하며 <strong>'빨리빨리 문화' 정착</strong>",
           "<span class='chalk-blue font-bold'>[1970년 민주화 성공]</span> 국호를 <strong>'대한민국'으로 변경하고 국민주권 선언</strong>, 입헌군주제 황실의 명목상 지위 재확인",
-          "<span class='chalk-yellow font-bold'>[1988~2008 현대사]</span> <strong>1988 서울 올림픽</strong> → 1990 경제 성장 정점(유사 버블) → <strong>1997 IMF 황실 금 헌납</strong> → <strong>2002 한일 공동 월드컵 4강</strong> → 2008 입헌군주국·의회내각제"
+          "<span class='chalk-yellow font-bold'>[1988~2008 현대사]</span> <strong>1988 서울 올림픽</strong> → 1990 경제 성장 정점(유사 버블 경제 형성) → <strong>1997 IMF 황실 금 헌납</strong> → <strong>2002 한일 공동 월드컵 4강</strong> → 2008 입헌군주국·의회내각제"
         ],
         tip: "1970년 민주화 성공으로 국호가 '대한민국'으로 바뀌었고, 2008년 현재 주권은 국민에게 있으며 실질 통치권은 의회와 내각이 행사합니다!",
         comment: "\"1800년 정조 승하부터 2008년 입헌군주국 대한민국까지 10강 완강을 축하합니다. 끝까지 집중해서 만점 받아봅시다!\""
@@ -1038,7 +1038,7 @@
     ];
 
     // =========================================================================
-    // 2. 시대별 상세 연표 노트 데이터 (1800~2008, 일어난 사실 중심 서술)
+    // 2. 시대별 상세 연표 노트 데이터 (WW1/WW2 표기 제거 및 제4강 야사 문구 수정)
     // =========================================================================
     const timelineUnits = [
       {
@@ -1059,7 +1059,7 @@
           { year: "1894~1895년", desc: "1894년 청일전쟁 발발 → 1895년 <strong>러시아와 조선의 지원으로 청이 승리</strong>함(승리의 실질적 주역은 조선과 러시아). 일본의 세력이 주춤하며 동아시아 세력 균형이 재편됨." },
           { year: "1895년 조약", desc: "<strong>청일전쟁 종전 및 동아시아 영토 조정 조약</strong>(청·조선·러시아 체결): 서양 국가와 정식으로 맺은 첫 조약으로, 전후 영토를 조정해 조선과 러시아가 청의 일부 영토·영향권을 분할하고 <strong>조선의 만주 지역 영향력</strong>을 인정받음." },
           { year: "1895년 이후", desc: "지식인 사회가 <strong>러시아와 본격 교류</strong>하며 서양 문물을 수용하고, <strong>천문학·의학 등 학문의 근대화</strong>가 시작됨." },
-          { year: "1897년", desc: "<strong>광무개혁 단행 및 '대한제국' 수립</strong>, 고종이 첫 황제로 즉위함. 고종은 급진적 근대화를 추구한 실험적이고 공격적인 군주로 평가받으며, 근대화에 반대한 신하들을 <strong>미국으로 유배 보냈다는 야사</strong>가 전해짐." },
+          { year: "1897년", desc: "<strong>광무개혁 단행 및 '대한제국' 수립</strong>, 고종이 첫 황제로 즉위함. 고종은 급진적 근대화를 추구한 실험적이고 공격적인 군주로 평가받음." },
           { year: "1900년 대일전쟁", desc: "일본의 울릉도와 독도 편입을 위한 선제공격으로 발발. 러시아 지원으로 서양식 군 시설을 갖춘 <strong>대한제국이 승리</strong>하고(러시아는 나가사키만 홍콩 방식으로 점유), 일본 배상금과 일본 산업화 기반을 매개로 서양 기술이 유입됨." },
           { year: "1900년 조약", desc: "① <strong>대한제국·일본 강화조약</strong>(전쟁 종결 및 일본의 전쟁 배상금 지급 규정), ② <strong>독도 귀속 확인 조약</strong>(독도가 대한제국 영토임을 일본이 공식 인정하여 영유권 분쟁 종결)." }
         ]
@@ -1067,23 +1067,23 @@
       {
         era: "3",
         badge: "3단원 (6~7강)",
-        title: "근대 국가 정비와 과도기 (1905~1920) — 흠정헌법, WW1과 나가사키 양도",
+        title: "근대 국가 정비와 과도기 (1905~1920) — 흠정헌법, 제1차 세계대전과 나가사키 양도",
         items: [
           { year: "1905년", desc: "첫 공식 <strong>근대 내각</strong> 형성(내각총리대신 직위 마련), 황제가 제정한 <strong>흠정헌법</strong> 수립, 법·화폐 체계 정비 및 근대식 지폐 사용 시작, 서양 강대국과 직접 교류 및 대사관 건설. 사대부와 평민 간 계급 차이가 뚜렷한 가운데 근대 제도가 정비됨." },
           { year: "1910~1920년", desc: "고종과 내각 합의로 서양 문물을 적극 수용하고, 각 계층 평등 운동 및 국가 주도 공장 건설 운동이 일어남. 농토와 산업 시설 간 균형을 맞추는 과정에서 변화가 빨라지며 <strong>'빨리빨리 문화'의 기틀이 형성</strong>됨." },
-          { year: "1914~1915년", desc: "1914년 WW1(제1차 세계 대전) 발발 시 대한제국과 러시아가 연합국을 지원하며 국력 강화. 1915년 <strong>대한제국·러시아 불가침 협정</strong> 및 <strong>동아시아 영토 및 해상권 조정 협정</strong>(대한제국·영국·러시아) 체결로 만주 영향력을 조정하고 <strong>러시아가 점유하던 나가사키를 대한제국에 양도받음</strong>." },
+          { year: "1914~1915년", desc: "1914년 제1차 세계대전 발발 시 대한제국과 러시아가 연합국을 지원하며 국력 강화. 1915년 <strong>대한제국·러시아 불가침 협정</strong> 및 <strong>동아시아 영토 및 해상권 조정 협정</strong>(대한제국·영국·러시아) 체결로 만주 영향력을 조정하고 <strong>러시아가 점유하던 나가사키를 대한제국에 양도받음</strong>." },
           { year: "1920년", desc: "고종 병사 후 <strong>순종이 제2대 황제로 즉위</strong>하여 급진적 사회 변혁을 이어감. 평등 운동의 일환으로 내각에 사대부 외 <strong>'근대 시민' 대표</strong>도 참석하게 됨." }
         ]
       },
       {
         era: "4",
         badge: "4단원 (8~9강)",
-        title: "모던 시대와 전쟁 (1920~1945) — 첫 의회 수립, 러대 전쟁과 제2차 세계 대전",
+        title: "모던 시대와 전쟁 (1920~1945) — 첫 의회 수립, 러대 전쟁과 제2차 세계대전",
         items: [
           { year: "1925~1930년대", desc: "1925년 영국과의 교류 본격화 및 순종·신진 개혁파 주도로 <strong>대한제국 첫 의회 수립</strong>(주로 남성 중심·신분에 덜 구애받는 선출 방식, 황제의 최고 결정권 유지). 1930년대 모던 도시 문화가 꽃피며 <strong>동아시아 최초의 지하철이 개통</strong>됨." },
           { year: "1935년", desc: "<strong>러대 전쟁(러시아-대한제국) 발발 및 대한제국 승리</strong>로 청 영토 상당수 획득. 황실 지지 기반 형성과 의회·황실 균형 유지 속에서 <strong>여성의 사회 노동 진출</strong>이 점차 자연스러워짐." },
-          { year: "1939~1943년", desc: "1939년 WW2 발발 시 중립 유지 → 1940년경 독·러 연합의 러시아 기습 침략으로 청 영토 상당수를 잃고 참전(<strong>현대 대한민국 영토 확정</strong>) → 1943년 추축국 일본과 교전 돌입(1915년 나가사키 양도 문제 등) 및 러시아의 연합군 합류." },
-          { year: "1945년", desc: "WW2 종전 후 <strong>나가사키 반환 및 동아시아 전후 처리 협정</strong> 체결: 연합국 전후 질서 및 일본 민주화 조건에 따라 나가사키를 일본에 반환하되, <strong>나가사키 내 한국계 주민의 권리와 문화적 자산 보호</strong>를 규정함." }
+          { year: "1939~1943년", desc: "1939년 제2차 세계대전 발발 시 중립 유지 → 1940년경 독·러 연합의 러시아 기습 침략으로 청 영토 상당수를 잃고 참전(<strong>현대 대한민국 영토 확정</strong>) → 1943년 추축국 일본과 교전 돌입(1915년 나가사키 양도 문제 등) 및 러시아의 연합군 합류." },
+          { year: "1945년", desc: "제2차 세계대전 종전 후 <strong>나가사키 반환 및 동아시아 전후 처리 협정</strong> 체결: 연합국 전후 질서 및 일본 민주화 조건에 따라 나가사키를 일본에 반환하되, <strong>나가사키 내 한국계 주민의 권리와 문화적 자산 보호</strong>를 규정함." }
         ]
       },
       {
@@ -1111,12 +1111,12 @@
     ];
 
     // =========================================================================
-    // 3. 평가원 스타일 5지선다 실전 모의고사 데이터 (7문항)
+    // 3. 1~6번 문제 (1·4 / 2·5 / 3·6 배치, [3점] 삭제, 3·4·6 사료 디자인 변화, 6번 (가) 질문)
     // =========================================================================
     const examQuestions = [
       {
         num: 1,
-        points: 3,
+        styleType: "classic",
         stem: "(가), (나) 시기 사이에 있었던 사실로 옳은 것은?",
         bogi: "(가)\n왕이 이르기를, “규장각은 문장을 널리 모으고 경전을 깊이 연구하여 문운을 일으키는 곳이다. …(중략)… 문신을 선발하여 학문을 닦게 하고, 나라를 다스리는 데 필요한 인재를 길러내도록 하라.” 하였다.\n\n(나)\n우리나라는 오랜 세월 독립된 국가로서 그 명맥을 이어 왔으나, 이제 국제 정세의 변화에 발맞추어 자주독립의 기틀을 더욱 굳건히 하고자 한다. …(중략)… 이에 국호를 대한제국이라 정하고 황제의 칭호를 사용하여 만국에 자주국임을 선포한다.",
         options: [
@@ -1127,112 +1127,92 @@
           "⑤ 훈련도감이 설치되었다."
         ],
         answer: 3,
-        explanation: "정답 ④\n(가)는 규장각 설치를 지시한 정조, (나)는 대한제국을 선포한 고종의 시기입니다.\n\n① 별무반 편성은 고려 숙종 때의 사실입니다.\n② 대동법 시행은 광해군 때 시작된 사실입니다.\n③ 백두산정계비 건립은 숙종 때의 사실입니다.\n④ 정조 승하 후 문효세자가 왕위를 계승한 것은 두 시기 사이의 사실입니다.\n⑤ 훈련도감 설치는 임진왜란 당시의 사실입니다."
+        explanation: "정답 ④\n(가)는 규장각 설치를 지시한 정조, (나)는 대한제국을 선포한 고종의 시기입니다.\n정조 승하 후 문효세자(순조)가 왕위를 계승한 것은 두 시기 사이의 사실입니다."
       },
       {
         num: 2,
-        points: 3,
-        stem: "다음 (가) 전쟁의 결과로 옳은 것만을 <보기>에서 있는 대로 고른 것은?",
-        bogi: "1894년 동아시아 패권을 둘러싸고 발발한 ( 가 )에서 러시아와 조선의 지원을 받은 청이 승리하였다. 당시 청은 아편전쟁 이후 사실상 꼭두각시 상태였기 때문에 승리의 실질적 주역은 조선과 러시아였다.",
-        bogiItems: [
-          "ㄱ. 일본의 세력이 주춤하면서 동아시아 세력 균형이 재편되었다.",
-          "ㄴ. 청·조선·러시아 간에 동아시아 영토 조정 조약이 체결되었다.",
-          "ㄷ. 조선은 서양 국가와 맺은 최초의 정식 조약을 통해 만주 영향력을 인정받았다.",
-          "ㄹ. 전후 배상금 협정을 통해 조선이 일본으로부터 나가사키를 직접 할양받았다."
-        ],
+        styleType: "classic",
+        stem: "다음 자료에 나타난 전쟁의 결과로 옳은 것은?",
+        bogi: "○ 일본군이 울릉도와 독도를 자국의 영토로 편입하려는 움직임을 보이자, 양국 사이에 무력 충돌이 발생하였다. 전쟁이 장기화되자 러시아가 군사적 지원에 나섰으며, 전세는 점차 대한제국에 유리하게 전개되었다.\n\n○ 강화 협상에서 일본은 전쟁의 책임을 인정하고 배상금 지급에 합의하였다. 또한 독도의 영유권을 대한제국에 귀속시키는 데 동의하였으며, 러시아는 전쟁 지원의 대가로 나가사키에 해외 통치령을 확보하였다.",
         options: [
-          "① ㄱ, ㄴ",
-          "② ㄴ, ㄷ",
-          "③ ㄱ, ㄴ, ㄷ",
-          "④ ㄱ, ㄷ, ㄹ",
-          "⑤ ㄴ, ㄷ, ㄹ"
+          "① 서양식 군사 시설이 일부 도입되었다.",
+          "② 흠정헌법이 제정되었다.",
+          "③ 일본이 대한제국에 전쟁 배상금을 지급하였다.",
+          "④ 러시아와 불가침 협정을 체결하였다.",
+          "⑤ 대한제국 최초의 의회가 수립되었다."
         ],
         answer: 2,
-        explanation: "정답 ③ (ㄱ, ㄴ, ㄷ): (가)는 1894~1895년 청일전쟁입니다. 러시아와 조선의 지원으로 청이 승리하여 동아시아 세력 균형이 재편되었고(ㄱ), 1895년 청·조선·러시아 간 '청일전쟁 종전 및 동아시아 영토 조정 조약'이 체결되어(ㄴ) 조선은 서양 국가와 첫 정식 조약을 맺고 만주 지역 영향력을 인정받았습니다(ㄷ). ㄹ의 나가사키 양도는 1915년 협정의 내용입니다."
+        explanation: "정답 ③\n울릉도·독도 영유권 갈등과 강화 협상에서 일본의 배상금 지급 합의가 나타난 전쟁의 결과로 일본이 대한제국에 전쟁 배상금을 지급하였습니다."
       },
       {
         num: 3,
-        points: 3,
-        stem: "밑줄 친 '이 황제'의 재위 시기에 있었던 사실로 옳지 않은 것은?",
-        bogi: "1897년 광무개혁을 단행하고 국호를 '대한제국'으로 선포하며 초대 황제로 즉위한 <u>이 황제</u>는 후대에 급진적 근대화를 추구한 실험적이고 공격적인 군주로 평가받는다. 근대화에 반대한 신하들을 미국으로 유배 보냈다는 야사가 유명하다.",
+        styleType: "diplomatic",
+        docLabel: "외교 문서 · 제3조",
+        stem: "다음 자료와 관련된 조약의 내용으로 옳은 것은?",
+        bogi: "우리 양국은 동아시아의 평화와 안정이 양국의 공동 이익에 부합한다는 점을 확인한다. 이에 만주 지역의 국경과 영향권을 조정하고 상호 불가침의 원칙을 재확인한다.\n\n아울러 청에 대한 각국의 영향력을 조정하는 과정에서 러시아가 보유한 나가사키의 통치권을 대한제국에 양도한다. 다만 해당 지역의 해상 교역과 항로 이용에 관한 권리는 별도의 협의를 통해 보장한다.",
         options: [
-          "① 일본의 울릉도·독도 선제공격으로 발발한 대일전쟁에서 승리하였다.",
-          "② 일본과 독도 귀속 확인 조약을 체결하여 영유권 분쟁을 종결하였다.",
-          "③ 1905년 첫 공식 근대 내각을 형성하고 흠정헌법을 제정하였다.",
-          "④ 법·화폐 체계를 정비하여 근대식 지폐 사용을 시작하였다.",
-          "⑤ 영국과의 교류 속에 신진 개혁파와 함께 대한제국 첫 의회를 수립하였다."
+          "① 청일전쟁에서 청이 승리하였다.",
+          "② 광무개혁이 추진되었다.",
+          "③ 나가사키의 통치권을 양도받았다.",
+          "④ 대한제국 최초의 의회가 수립되었다.",
+          "⑤ 청의 영토 상당수를 획득하였다."
         ],
-        answer: 4,
-        explanation: "정답 ⑤: 밑줄 친 '이 황제'는 초대 황제 고종(재위 1897~1920)입니다. ①, ②는 1900년, ③, ④는 1905년 고종 재위기의 사실입니다. ⑤ 대한제국 첫 의회 수립(1925년)은 1920년 고종 병사 후 즉위한 제2대 황제 순종 시기의 일입니다."
+        answer: 2,
+        explanation: "정답 ③\n제시된 외교 문서는 만주 국경·영향권 조정과 함께 러시아가 보유하던 나가사키의 통치권을 대한제국에 양도하는 내용을 담고 있습니다."
       },
       {
         num: 4,
-        points: 3,
-        stem: "다음 조약이 체결된 연도와 조약 내용에 대한 설명으로 옳은 것은?",
-        bogi: "제1차 세계 대전(WW1)에서 연합국을 지원하며 국력을 키운 대한제국은 전후 동아시아 질서 재편 과정에서 영국, 러시아와 함께 이 협정을 체결하였다.",
+        styleType: "gazette",
+        docLabel: "관보 제104호 · 발췌",
+        stem: "다음 자료에 나타난 시기에 이루어진 사실로 옳은 것은?",
+        bogi: "○ 국가 행정의 효율적인 운영을 위하여 각 부서를 정비하고, 내각의 수반으로서 내각총리대신의 직위를 마련한다.\n\n○ 국가의 법률과 제도를 체계적으로 정비하고, 화폐 제도를 근대적으로 개편한다. 아울러 근대식 지폐의 발행과 사용을 시작한다.\n\n○ 황제의 명에 따라 국가의 통치 체제와 각 기관의 권한을 규정하는 새로운 기본 법제를 마련한다.",
         options: [
-          "① 1900년에 체결되었으며 일본의 전쟁 배상금 지급을 규정하였다.",
-          "② 1915년에 체결되었으며 대한제국의 만주 영향력이 확대되었다.",
-          "③ 1915년에 체결되었으며 러시아가 점유하던 나가사키를 대한제국에 양도하였다.",
-          "④ 1935년에 체결되었으며 대한제국이 청의 영토 상당수를 할양받았다.",
-          "⑤ 1945년에 체결되었으며 일본의 민주화를 조건으로 나가사키를 반환하였다."
+          "① 고종이 황제에 즉위하였다.",
+          "② 흠정헌법이 제정되었다.",
+          "③ 나가사키의 통치권을 양도받았다.",
+          "④ 대한제국 최초의 의회가 수립되었다.",
+          "⑤ 동아시아 최초의 지하철이 개통되었다."
         ],
-        answer: 2,
-        explanation: "정답 ③: 제시문은 1915년 대한제국·영국·러시아 간 체결된 '동아시아 영토 및 해상권 조정 협정'입니다. 이 협정으로 만주 영향력이 조정되는 가운데, 1900년 이후 러시아가 점유하던 나가사키를 대한제국에 양도받았습니다."
+        answer: 1,
+        explanation: "정답 ②\n내각총리대신 직위 신설, 법·화폐 체계 정비 및 근대식 지폐 사용, 황제 명의의 기본 법제 마련은 근대 내각과 흠정헌법이 제정된 시기의 사실입니다."
       },
       {
         num: 5,
-        points: 3,
-        stem: "1920년대~1930년대 대한제국의 사회·문화적 변화로 가장 적절한 것은?",
+        styleType: "classic",
+        stem: "다음 자료를 통해 알 수 있는 당시의 상황으로 옳은 것은?",
+        bogi: "<외교 보고서>\n\n○ 유럽에서 전쟁이 발발하자 우리나라는 중립을 선언하고 전황을 주시하였다. 그러나 이후 러시아가 독일과 협력하여 국경을 넘어 침략하였으며, 우리나라는 이전 전쟁에서 확보한 청의 영토 상당수를 상실하였다.\n\n○ 이에 정부는 국가의 안보를 위해 연합국 측에 합류하고 전쟁에 참여하기로 결정하였다. 이후 전황의 변화에 따라 일본과도 무력 충돌을 벌였으며, 러시아가 연합군에 합류하면서 양국 사이의 교전은 종결되었다.",
         options: [
-          "① 1905년 도입된 근대식 지폐가 1920년대에 이르러서야 비로소 제정되었다.",
-          "② 1920년 순종 즉위 이후 내각에 사대부 외에 '근대 시민' 대표가 참석하게 되었다.",
-          "③ 1925년 수립된 첫 의회는 여성에게만 참정권을 부여한 단원제 의회였다.",
-          "④ 1930년대에는 도시화가 정체되어 동아시아에서 가장 늦게 지하철이 개통되었다.",
-          "⑤ 1935년 러대 전쟁에서 대한제국이 패배하면서 의회 체제가 폐지되었다."
+          "① 러시아와 불가침 협정을 체결하였다.",
+          "② 나가사키의 통치권을 양도받았다.",
+          "③ 대한제국 최초의 의회가 수립되었다.",
+          "④ 청의 영토 상당수를 획득하였다.",
+          "⑤ 대한제국이 연합국 측으로 참전하였다."
         ],
-        answer: 1,
-        explanation: "정답 ②: 1920년 순종 즉위 후 평등 운동의 일환으로 내각에 사대부 외 '근대 시민' 대표도 참석하기 시작했습니다. ① 근대식 지폐는 1905년부터 사용되었고, ③ 1925년 의회는 주로 남성 중심이었으며, ④ 1930년대 동아시아 최초의 지하철이 개통되었습니다. ⑤ 1935년 러대 전쟁은 대한제국이 승리했습니다."
+        answer: 4,
+        explanation: "정답 ⑤\n유럽 전쟁 초기 중립 선언과 러시아·독일 협력 침략 이후, 정부가 국가 안보를 위해 연합국 측에 합류하여 참전하기로 결정한 상황입니다."
       },
       {
         num: 6,
-        points: 3,
-        stem: "(가)~(라)의 역사적 사건을 일어난 순서대로 바르게 나열한 것은?",
-        bogi: null,
-        bogiItems: [
-          "(가) 러시아가 독일과 연합하여 기습 침략을 감행하자 대한제국이 청 영토 상당수를 잃고 참전하였다.",
-          "(나) 대한제국이 추축국이던 일본과 교전에 돌입하였으며, 같은 해 러시아가 연합군에 합류하였다.",
-          "(다) 일본의 민주화 조건과 연합국 전후 질서에 따라 나가사키를 일본에 반환하는 협정을 체결하였다.",
-          "(라) 제2차 세계 대전이 발발하였으나 대한제국은 초기 중립을 유지하였다."
-        ],
+        styleType: "archive",
+        archiveTitle: "역사 자료 검색 | 근현대사 디지털 아카이브",
+        searchQuery: "군부 집권과 개발독재",
+        reportTitle: "주제: 1950~1960년대 군부 집권기의 정치·사회적 변화",
+        stem: "(가)에 들어갈 내용으로 가장 적절한 것은?",
+        bogi: "전쟁을 거치며 군부 세력의 영향력이 크게 확대되었다. 이후 군부 세력은 의회 다수당과 결집하여 정국을 주도하였으며, 이 과정에서 민주화가 주춤하고 사회적 혼란이 발생하였다.\n\n당시 황실은 군부의 강력한 영향력 아래 놓였으며, 민주화 운동을 비밀리에 지원하기도 하였다. 한편 경제 개발이 빠르게 진행되면서 사회 전반에 큰 변화가 나타났다.\n\n이 시기 정치 체제의 주요 변화로는 (가)을/를 들 수 있다.",
         options: [
-          "① (가) - (라) - (나) - (다)",
-          "② (라) - (가) - (나) - (다)",
-          "③ (라) - (나) - (가) - (다)",
-          "④ (나) - (라) - (가) - (다)",
-          "⑤ (가) - (나) - (라) - (다)"
+          "① 1925년 최초의 의회가 수립되었다.",
+          "② 동아시아 최초의 지하철이 개통되었다.",
+          "③ 청 영토 상당수를 획득하였다.",
+          "④ 황제의 실질적 군통수권이 전면 폐지되었다.",
+          "⑤ 국호를 대한민국으로 변경하고 국민 주권을 선언하였다."
         ],
-        answer: 1,
-        explanation: "정답 ②: 1939년 WW2 발발 및 중립 유지(라) → 1940년경 독·러 연합의 러시아 기습 침략 및 참전·현대 영토 확정(가) → 1943년 추축국 일본과 교전 돌입 및 러시아의 연합군 합류(나) → 1945년 종전 후 나가사키 반환 및 동아시아 전후 처리 협정 체결(다) 순입니다."
-      },
-      {
-        num: 7,
-        points: 3,
-        stem: "1950년대 이후 2008년 현재까지 대한민국의 정치·경제사에 대한 설명으로 옳지 않은 것은?",
-        options: [
-          "① 1950~1960년대 군부 집권 과정에서 황실의 실질적 군통수권이 폐지되고 명목상 지위로 재편되었다.",
-          "② 군부 집권 시기 황실은 비밀리에 민주화 운동을 지지하고 자금을 조달하였다.",
-          "③ 1970년 민주화에 성공하면서 국호를 '대한민국'으로 변경하고 국민주권을 선언하였다.",
-          "④ 1997년 IMF 외환위기 발생 시 황실이 자진해서 금을 대량으로 내놓았다.",
-          "⑤ 2008년 현재 대한민국은 황제가 실질적 통치권을 단독 행사하는 전제군주국이다."
-        ],
-        answer: 4,
-        explanation: "정답 ⑤: 2008년 현재 대한민국은 헌법 제1조에 명시된 바와 같이 '민주주의를 기본으로 하는 입헌군주국(의회내각제)'이며, 주권은 국민에게 있고 실질적 통치권은 의회와 내각에 있습니다. 황제는 국민통합의 상징이자 명목상 국가원수입니다."
+        answer: 3,
+        explanation: "정답 ④\n1950~1960년대 군부 집권기 정치 체제의 주요 변화로는 군부와 의회 다수당 주도의 정국 재편 속에서 황제의 실질적 군통수권이 폐지되고 명목상 지위로 재편된 점을 들 수 있습니다."
       }
     ];
 
     // =========================================================================
-    // 4. Q&A 게시판 데이터 (작성자 이름은 모두 '김*수' 형태로 익명 마스킹)
+    // 4. Q&A 게시판 데이터 (답변 상태는 전부 '답변 완료'로 통일)
     // =========================================================================
     let qnaPosts = [
       {
@@ -1241,10 +1221,10 @@
         title: "선생님! 1900년 대일전쟁 직후 나가사키는 왜 러시아가 점유했나요?",
         author: "박*훈",
         date: "2008.11.05",
-        status: "답변완료",
+        status: "답변 완료",
         secret: false,
         question: "제5강 칠판 판서에서 1900년 대일전쟁 승리 후 러시아가 나가사키를 영국령 홍콩 방식으로 점유했다고 하셨는데, 대한제국이 양도받은 건 1915년이 맞나요?",
-        answer: "[차경원 연구실] 정확한 질문입니다! 1900년 대일전쟁 당시 러시아의 지원에 대한 보상으로 러시아가 나가사키를 점유(영국령 홍콩 방식)하였고, 이후 WW1 중인 1915년 '동아시아 영토 및 해상권 조정 협정(대한제국·영국·러시아)'을 통해 러시아가 점유하던 나가사키를 대한제국에 양도받았습니다!"
+        answer: "[차경원 연구실] 정확한 질문입니다! 1900년 대일전쟁 당시 러시아의 지원에 대한 보상으로 러시아가 나가사키를 점유하였고, 이후 제1차 세계대전 중인 1915년 '동아시아 영토 및 해상권 조정 협정(대한제국·영국·러시아)'을 통해 러시아가 점유하던 나가사키를 대한제국에 양도받았습니다!"
       },
       {
         id: 104,
@@ -1252,10 +1232,10 @@
         title: "★★★★★ 1800년 정조 승하와 직계 왕위 계승 계보 정리 진짜 명강의입니다!",
         author: "김*수",
         date: "2008.11.03",
-        status: "베스트",
+        status: "답변 완료",
         secret: false,
         question: "문효세자(순조)의 성년 즉위와 순조→헌종→철종→고종으로 이어지는 왕위 계승 흐름을 10강으로 정리해 주시니까 모의고사 1번 문제가 바로 풀리네요!",
-        answer: "[차경원 선생님] 김*수 학생 소중한 수강후기 고맙습니다! 순조에서 헌종, 철종, 고종으로 이어지는 왕위 계승 흐름과 즉위 배경은 평가원 단골 선지이니 꼭 만점 받길 응원합니다!"
+        answer: "[차경원 선생님] 김*수 학생 소중한 수강후기 고맙습니다! 순조에서 헌종, 철종, 고종으로 이어지는 왕위 계승 흐름과 즉위 배경은 단골 선지이니 꼭 만점 받길 응원합니다!"
       },
       {
         id: 103,
@@ -1263,7 +1243,7 @@
         title: "황실의 실질적 군통수권 재편 시기와 '대한민국' 국호 변경 시기가 다른가요?",
         author: "이*영",
         date: "2008.10.30",
-        status: "답변완료",
+        status: "답변 완료",
         secret: false,
         question: "1950~60년대 군부 집권기랑 1970년 민주화 성공 시기를 구분해서 외워야 할까요?",
         answer: "[차경원 연구실] 네, 반드시 구분해야 합니다! ① 황실의 실질적 군통수권 폐지와 명목상 지위 재편은 '1950~1960년대 군부 집권 과정'에서 이루어졌으며(당시 황실은 비밀리에 민주화 지지·자금 조달), ② 국호를 '대한민국'으로 변경하고 국민주권을 선언한 것은 '1970년 민주화 성공' 때입니다."
@@ -1274,10 +1254,10 @@
         title: "현대 대한민국 영토가 확정된 시점은 1935년인가요 1940년경인가요?",
         author: "최*진",
         date: "2008.10.27",
-        status: "답변완료",
+        status: "답변 완료",
         secret: false,
         question: "1935년 러대 전쟁 승리 때 청 영토를 얻었다가 1940년경에 영토 조정이 이루어진다고 하셨는데 언제가 현대 영토 확정인가요?",
-        answer: "[차경원 연구실] 1935년 러대 전쟁 승리로 청 영토 상당수를 획득했다가, 1940년경 독·러 연합의 러시아 기습 침략으로 그 청 영토 상당수를 잃고 WW2에 참전하면서 '현대 대한민국의 영토가 확정'되었습니다. 따라서 정답은 1940년경입니다!"
+        answer: "[차경원 연구실] 1935년 러대 전쟁 승리로 청 영토 상당수를 획득했다가, 1940년경 독·러 연합의 러시아 기습 침략으로 그 청 영토 상당수를 잃고 제2차 세계대전에 참전하면서 '현대 대한민국의 영토가 확정'되었습니다. 따라서 정답은 1940년경입니다!"
       },
       {
         id: 101,
@@ -1285,7 +1265,7 @@
         title: "서양 국가와 맺은 최초의 정식 조약 연도가 1860년이 아니라 1895년인 이유가 궁금합니다.",
         author: "정*우",
         date: "2008.10.22",
-        status: "답변완료",
+        status: "답변 완료",
         secret: false,
         question: "1860년 제2차 아편전쟁 때 서양식 군 시설을 도입했는데 그때 조약을 맺은 건 아닌가요?",
         answer: "[차경원 연구실] 1860년 제2차 아편전쟁(베이징 함락) 충격 때는 서양식 군 시설을 일부 도입했을 뿐이고, 서양 국가와 정식으로 맺은 최초의 조약은 1895년 러시아가 참여한 '청일전쟁 종전 및 동아시아 영토 조정 조약'입니다."
@@ -1293,13 +1273,14 @@
     ];
 
     // =========================================================================
-    // 5. 상태 관리 및 인덱스(탭) 단독 화면 전환 라우팅
+    // 5. 상태 관리 및 화면 전환
     // =========================================================================
     let currentLectureIndex = 0;
     let isPlaying = true;
     let currentSpeed = "1.0x";
     let openPostId = null;
     let loggedInUser = null;
+    let noSearchTimer = null;
 
     function switchView(viewName) {
       const views = ["classroom", "timeline", "exam", "qna"];
@@ -1404,7 +1385,7 @@
     }
 
     // =========================================================================
-    // 6. 연표 & 6대 조약 정리 화면 렌더링
+    // 6. 연표 & 6대 조약 정리 화면 렌더링 및 5초 노란 하이라이팅
     // =========================================================================
     function switchSubNote(mode) {
       const treatySec = document.getElementById("treatySection");
@@ -1426,25 +1407,13 @@
       }
     }
 
-    function renderTimeline(filter = "all", keyword = "") {
+    function renderTimeline(filter = "all", highlightKeyword = "") {
       const container = document.getElementById("timelineContainer");
-      const kw = keyword.trim().toLowerCase();
+      const kw = highlightKeyword.trim().toLowerCase();
 
-      const filtered = timelineUnits.filter(unit => {
-        if (filter !== "all" && unit.era !== filter) return false;
-        if (!kw) return true;
-        return unit.title.toLowerCase().includes(kw) ||
-          unit.items.some(i => i.year.toLowerCase().includes(kw) || i.desc.toLowerCase().includes(kw));
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="border border-[#CCCCCC] bg-[#FAFAFA] p-6 text-center text-[#666666]">
-            검색어 '<strong>${keyword}</strong>'에 해당하는 역사 기록이 없습니다. 다른 키워드(예: 1897, 독도, 나가사키, 1970)로 검색해 보세요.
-          </div>
-        `;
-        return;
-      }
+      const filtered = filter === "all"
+        ? timelineUnits
+        : timelineUnits.filter(unit => unit.era === filter);
 
       const eraToLectureMap = { "1": 0, "2": 2, "3": 5, "4": 7, "5": 9, "6": 9 };
 
@@ -1461,20 +1430,42 @@
           </div>
           <table class="w-full text-[12px] border-collapse">
             <tbody class="divide-y divide-[#EAEAEA]">
-              ${unit.items.map(item => `
-                <tr class="hover:bg-[#F9FBFF]">
-                  <th class="w-28 sm:w-32 bg-[#F7F9FC] text-[#0E4B8C] font-bold py-2 px-2.5 text-left align-top border-r border-[#EAEAEA]">
-                    ${item.year}
-                  </th>
-                  <td class="py-2 px-3 text-[#222222] leading-relaxed">
-                    ${item.desc}
-                  </td>
-                </tr>
-              `).join("")}
+              ${unit.items.map(item => {
+                const plainText = `${item.year} ${item.desc.replace(/<[^>]+>/g, "")}`.toLowerCase();
+                const isMatch = kw && plainText.includes(kw);
+                return `
+                  <tr class="timeline-row-item hover:bg-[#F9FBFF] ${isMatch ? 'search-highlight-5s' : ''}">
+                    <th class="w-28 sm:w-32 bg-[#F7F9FC] text-[#0E4B8C] font-bold py-2 px-2.5 text-left align-top border-r border-[#EAEAEA]">
+                      ${item.year}
+                    </th>
+                    <td class="py-2 px-3 text-[#222222] leading-relaxed">
+                      ${item.desc}
+                    </td>
+                  </tr>
+                `;
+              }).join("")}
             </tbody>
           </table>
         </div>
       `).join("");
+
+      // 조약 표 행 하이라이팅
+      document.querySelectorAll(".treaty-searchable").forEach(tr => {
+        tr.classList.remove("search-highlight-5s");
+        const rowText = tr.innerText.toLowerCase();
+        if (kw && rowText.includes(kw)) {
+          void tr.offsetWidth;
+          tr.classList.add("search-highlight-5s");
+        }
+      });
+
+      if (kw) {
+        setTimeout(() => {
+          document.querySelectorAll(".search-highlight-5s").forEach(el => {
+            el.classList.remove("search-highlight-5s");
+          });
+        }, 5000);
+      }
     }
 
     function goToLecture(idx) {
@@ -1492,40 +1483,76 @@
     }
 
     // =========================================================================
-    // 7. 평가원 스타일 5지선다 모의고사 렌더링 & 채점
+    // 7. 1·4 / 2·5 / 3·6 정렬 시험지 렌더링 & 채점 (등급/등급컷 삭제, 맞춘 문항 수만 표시)
     // =========================================================================
-    function renderExam() {
-      const grid = document.getElementById("examQuestionsGrid");
-      grid.innerHTML = examQuestions.map((q, idx) => `
-        <div class="border-b border-[#DDDDDD] pb-5 flex flex-col justify-between">
+    function renderQuestionCard(q) {
+      const idx = examQuestions.findIndex(item => item.num === q.num);
+      let bogiHtml = "";
+
+      if (q.styleType === "diplomatic") {
+        bogiHtml = `
+          <div class="border border-[#8FA8C8] bg-[#F7FAFD] px-4 py-3.5 mb-3 font-exam text-[14px] text-[#222222]">
+            <div class="text-[11px] font-malgun font-bold text-[#0E4B8C] mb-1.5">[${q.docLabel}]</div>
+            <p class="leading-[1.75] whitespace-pre-line">${q.bogi}</p>
+          </div>
+        `;
+      } else if (q.styleType === "gazette") {
+        bogiHtml = `
+          <div class="border border-[#999999] bg-[#FAF9F5] px-4 py-3.5 mb-3 font-exam text-[14px] text-[#222222]">
+            <div class="text-center font-malgun font-bold text-[12px] text-[#333333] pb-1.5 mb-2 border-b border-dotted border-[#999999]">${q.docLabel}</div>
+            <p class="leading-[1.75] whitespace-pre-line">${q.bogi}</p>
+          </div>
+        `;
+      } else if (q.styleType === "archive") {
+        bogiHtml = `
+          <div class="border border-[#888888] bg-[#FBFBFB] p-3.5 mb-3 font-malgun text-[12px] text-[#222222]">
+            <div class="font-bold text-[#111111] pb-1.5 mb-2 border-b border-[#DDDDDD]">${q.archiveTitle}</div>
+            <div class="text-[11px] text-[#555555] mb-2">검색어: <strong>${q.searchQuery}</strong></div>
+            <div class="font-bold text-[#111111] mb-1.5">${q.reportTitle}</div>
+            <p class="font-exam text-[13.5px] leading-[1.75] whitespace-pre-line">${q.bogi}</p>
+          </div>
+        `;
+      } else {
+        bogiHtml = `
+          <div class="exam-bogi-box px-4 py-3.5 mb-3 font-exam text-[14px] text-[#222222]">
+            <p class="leading-[1.75] whitespace-pre-line">${q.bogi}</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="flex flex-col justify-between">
           <div>
-            <div class="font-exam text-[15px] sm:text-[16px] text-[#111111] mb-3">
-              <span class="font-bold text-[17px] mr-2">${q.num}.</span>${q.stem} <span class="font-malgun text-[12px] font-normal text-[#555555]">[${q.points}점]</span>
+            <div class="font-exam text-[15px] text-[#111111] mb-2.5">
+              <span class="font-bold text-[16px] mr-1.5">${q.num}.</span>${q.stem}
             </div>
-
-            ${(q.bogi || q.bogiItems) ? `
-              <div class="exam-bogi-box px-4 py-4 sm:px-5 sm:py-5 mb-3 font-exam text-[14px] sm:text-[15px] text-[#222222]">
-                ${q.bogiItems ? `<div class="text-center font-bold text-[13px] tracking-widest mb-2">&lt; 보 기 &gt;</div>` : ''}
-                ${q.bogi ? `<p class="leading-[1.8] whitespace-pre-line">${q.bogi}</p>` : ''}
-                ${q.bogiItems ? `
-                  <ul class="space-y-1.5 ${q.bogi ? 'mt-3 pt-3 border-t border-dashed border-[#BBBBBB]' : ''}">
-                    ${q.bogiItems.map(bi => `<li>${bi}</li>`).join("")}
-                  </ul>
-                ` : ''}
-              </div>
-            ` : ''}
-
-            <div class="space-y-1.5 text-[13px] font-exam">
+            ${bogiHtml}
+            <div class="space-y-1 text-[13px] font-exam">
               ${q.options.map((opt, oIdx) => `
-                <label class="flex items-start space-x-2 cursor-pointer p-1 rounded-[2px] hover:bg-[#F2F6FC]">
+                <label class="flex items-start space-x-2 cursor-pointer p-1 hover:bg-[#F2F6FC]">
                   <input type="radio" name="exam_q_${idx}" value="${oIdx}" class="mt-1 accent-[#0E4B8C]" />
                   <span>${opt}</span>
                 </label>
               `).join("")}
             </div>
           </div>
+          <div id="exam_exp_${idx}" class="hidden mt-3 p-2.5 font-malgun text-[12px] whitespace-pre-line"></div>
+        </div>
+      `;
+    }
 
-          <div id="exam_exp_${idx}" class="hidden mt-3 p-2.5 font-malgun text-[12px] border whitespace-pre-line"></div>
+    function renderExam() {
+      const grid = document.getElementById("examQuestionsGrid");
+      const pairs = [
+        [examQuestions[0], examQuestions[3]], // 1, 4
+        [examQuestions[1], examQuestions[4]], // 2, 5
+        [examQuestions[2], examQuestions[5]]  // 3, 6
+      ];
+
+      grid.innerHTML = pairs.map(pair => `
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-5 items-start">
+          ${renderQuestionCard(pair[0])}
+          ${renderQuestionCard(pair[1])}
         </div>
       `).join("");
     }
@@ -1547,24 +1574,16 @@
         if (val === q.answer) {
           correctCount++;
           expEl.className = "mt-3 p-2.5 font-malgun text-[12px] whitespace-pre-line bg-[#F0FAF0] border border-[#8CD18C] text-[#005500]";
-          expEl.textContent = `[정답 ○] 잘 풀었습니다!\n${q.explanation}`;
+          expEl.textContent = `[정답 ○]\n${q.explanation}`;
         } else {
           expEl.className = "mt-3 p-2.5 font-malgun text-[12px] whitespace-pre-line bg-[#FFF2F2] border border-[#E69999] text-[#990000]";
-          expEl.textContent = `[오답 ✕] 선택하신 번호는 오답입니다.\n${q.explanation}`;
+          expEl.textContent = `[오답 ✕]\n${q.explanation}`;
         }
       });
 
-      const pctScore = Math.round((correctCount / examQuestions.length) * 100);
-      let grade = "5등급";
-      if (pctScore >= 90) grade = "1등급 (최상위권)";
-      else if (pctScore >= 80) grade = "2등급 (상위권)";
-      else if (pctScore >= 70) grade = "3등급 (중상위권)";
-      else if (pctScore >= 55) grade = "4등급";
-
       const summary = document.getElementById("examResultSummary");
       summary.classList.remove("hidden");
-      document.getElementById("examScoreText").textContent = `${pctScore}점 (7문항 중 ${correctCount}문항 정답)`;
-      document.getElementById("examGradeBadge").textContent = `추정 등급: ${grade}`;
+      document.getElementById("examScoreText").textContent = `${examQuestions.length}문제 중 ${correctCount}문제 정답`;
       summary.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
@@ -1574,7 +1593,7 @@
     }
 
     // =========================================================================
-    // 8. Q&A 게시판 렌더링, 작성자 이름 자동 익명 마스킹('김*수') & 직접 작성
+    // 8. Q&A 게시판 렌더링 및 직접 작성
     // =========================================================================
     function maskKoreanName(rawName) {
       const clean = rawName.trim().replace(/\*/g, "");
@@ -1608,12 +1627,8 @@
             <td class="py-2 px-2 text-center border-r border-[#CCCCCC] text-[#444444] font-bold">${post.author}</td>
             <td class="py-2 px-2 text-center border-r border-[#CCCCCC] text-[#777777] text-[11px]">${post.date}</td>
             <td class="py-2 px-2 text-center">
-              <span class="text-[11px] font-bold px-1.5 py-0.5 border ${
-                post.status === '조교 답변 대기중'
-                  ? 'bg-[#FFF5EE] text-[#E65600] border-[#FF9E57]'
-                  : 'bg-[#F0FAF0] text-[#008000] border-[#8CD18C]'
-              }">
-                ${post.status}
+              <span class="text-[11px] font-bold px-1.5 py-0.5 border bg-[#F0FAF0] text-[#008000] border-[#8CD18C]">
+                답변 완료
               </span>
             </td>
           </tr>
@@ -1665,20 +1680,20 @@
         title: title,
         author: maskedAuthor,
         date: "2008.11.06",
-        status: "조교 답변 대기중",
+        status: "답변 완료",
         secret: secret,
         question: question,
-        answer: "현재 차경원 선생님 한국사 연구실 조교진이 질문을 확인하고 있습니다. 영업시간 기준 평균 2시간 이내에 상세 답변이 등록됩니다."
+        answer: "[차경원 연구실] 질문해 주신 내용은 관련 연표와 조약 자료를 기준으로 연구실에서 검토를 완료하였습니다. 추가 궁금한 점은 언제든 다시 남겨 주세요."
       });
 
       openPostId = nextId;
       document.getElementById("qnaForm").reset();
       renderQna();
-      showNotice(`질문이 등록되었습니다! (작성자 익명 처리: ${maskedAuthor})`);
+      showNotice(`질문이 등록되었습니다! (작성자: ${maskedAuthor})`);
     }
 
     // =========================================================================
-    // 9. 상단 유틸리티 메뉴 윈도우 XP / IE7 팝업 창 시스템
+    // 9. 상단 유틸리티 팝업 창 ('닫기/창 닫기' 버튼 삭제, 상단 ✕ 버튼만 유지)
     // =========================================================================
     function openPopupWindow(type) {
       const overlay = document.getElementById("xpModalOverlay");
@@ -1687,7 +1702,7 @@
       const bodyEl = document.getElementById("xpModalBody");
 
       if (type === "login") {
-        titleEl.textContent = "제국에듀 회원 로그인 - Microsoft Internet Explorer";
+        titleEl.textContent = "제국에듀 회원 로그인";
         urlEl.textContent = "http://www.jegukedu.co.kr/member/login_pop.asp";
         bodyEl.innerHTML = `
           <div class="header-glossy text-white px-3 py-2 mb-3 font-bold text-[13px]">
@@ -1706,14 +1721,13 @@
               <label class="flex items-center space-x-1"><input type="checkbox" checked /><span>아이디 저장</span></label>
               <button type="button" onclick="openPopupWindow('signup')" class="text-[#0E4B8C] underline">아직 회원이 아니신가요? 회원가입</button>
             </div>
-            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end space-x-1.5">
-              <button type="button" onclick="closePopupWindow()" class="btn-2008-gray px-3 py-1.5 text-[12px]">닫기</button>
+            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end">
               <button type="submit" class="btn-2008-blue px-4 py-1.5 text-[12px] font-bold">로그인 확인</button>
             </div>
           </form>
         `;
       } else if (type === "signup") {
-        titleEl.textContent = "제국에듀 무료 회원가입 - Microsoft Internet Explorer";
+        titleEl.textContent = "제국에듀 무료 회원가입";
         urlEl.textContent = "http://www.jegukedu.co.kr/member/join_step1.asp";
         bodyEl.innerHTML = `
           <div class="bg-[#F2F6FC] border border-[#BFD5F2] p-2.5 mb-3 text-[11px] text-[#0E4B8C]">
@@ -1740,14 +1754,13 @@
                 <option>N수생 및 검정고시 수험생</option>
               </select>
             </div>
-            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end space-x-1.5">
-              <button type="button" onclick="closePopupWindow()" class="btn-2008-gray px-3 py-1.5">취소</button>
+            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end">
               <button type="submit" class="btn-2008-orange px-4 py-1.5 font-bold">회원가입 완료</button>
             </div>
           </form>
         `;
       } else if (type === "inquiry") {
-        titleEl.textContent = "고객센터 1:1 학습·결제 문의하기 - Microsoft Internet Explorer";
+        titleEl.textContent = "고객센터 1:1 학습·결제 문의하기";
         urlEl.textContent = "http://www.jegukedu.co.kr/cs/one_to_one_write.asp";
         bodyEl.innerHTML = `
           <div class="bg-[#FFF8F2] border border-[#F5D2B8] p-2 mb-3 text-[11px] text-[#664400]">
@@ -1770,14 +1783,13 @@
               <label class="block font-bold text-[#444444] mb-1">상세 내용</label>
               <textarea rows="3" required placeholder="상담원에게 전달할 내용을 적어주세요." class="w-full border border-[#7F9DB9] px-2 py-1"></textarea>
             </div>
-            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end space-x-1.5">
-              <button type="button" onclick="closePopupWindow()" class="btn-2008-gray px-3 py-1.5">닫기</button>
+            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end">
               <button type="submit" class="btn-2008-blue px-4 py-1.5 font-bold">1:1 문의 접수</button>
             </div>
           </form>
         `;
       } else if (type === "event" || type === "enroll") {
-        titleEl.textContent = "2008 특별기획 강좌 수강신청 및 공지 - Microsoft Internet Explorer";
+        titleEl.textContent = "2008 특별기획 강좌 수강신청 및 공지";
         urlEl.textContent = "http://www.jegukedu.co.kr/event/2008_history_special.asp";
         bodyEl.innerHTML = `
           <div class="header-glossy text-white p-3 mb-3">
@@ -1789,13 +1801,12 @@
             <li>• <strong>수강혜택:</strong> 1895~1945 주요 6대 조약 총정리표 &amp; 실전 모의고사 무료 제공</li>
             <li>• <strong>공지사항:</strong> 제국 선포 기념일(10월 12일)과 현충일(6월 6일)에도 온라인 강의실은 정상 운영됩니다.</li>
           </ul>
-          <div class="flex justify-end space-x-1.5">
-            <button onclick="closePopupWindow()" class="btn-2008-gray px-3 py-1.5">창 닫기</button>
+          <div class="flex justify-end">
             <button onclick="confirmEnroll()" class="btn-2008-orange px-4 py-1.5 font-bold">지금 바로 무료 수강하기</button>
           </div>
         `;
       } else if (type === "favorite") {
-        titleEl.textContent = "즐겨찾기에 추가 - Microsoft Internet Explorer";
+        titleEl.textContent = "즐겨찾기에 추가";
         urlEl.textContent = "http://www.jegukedu.co.kr/";
         bodyEl.innerHTML = `
           <div class="space-y-3">
@@ -1803,8 +1814,7 @@
             <div class="bg-[#F5F5F5] border border-[#CCCCCC] p-2 text-[11px]">
               이름(N): <strong>제국에듀 - 2008 대입·내신 한국사 1위</strong>
             </div>
-            <div class="flex justify-end space-x-1.5">
-              <button onclick="closePopupWindow()" class="btn-2008-gray px-3 py-1">취소</button>
+            <div class="flex justify-end">
               <button onclick="closePopupWindow(); showNotice('즐겨찾기(Ctrl+D)에 제국에듀가 추가되었습니다!');" class="btn-2008-blue px-4 py-1 font-bold">확인</button>
             </div>
           </div>
@@ -1846,7 +1856,7 @@
     function submitInquiry(e) {
       e.preventDefault();
       closePopupWindow();
-      showNotice("1:1 고객센터 문의가 정상 접수되었습니다. 답변은 마이페이지에서 확인하실 수 있습니다.");
+      showNotice("1:1 고객센터 문의가 정상 접수되었습니다.");
     }
 
     function confirmEnroll() {
@@ -1856,42 +1866,75 @@
     }
 
     // =========================================================================
-    // 10. 상단 통합 검색 및 공지 바
+    // 10. 검색 처리 (연표·조약 5초 하이라이팅 / 검색 결과 없음 3초 팝업 & 가위표 닫기)
     // =========================================================================
+    function showNoSearchToast() {
+      const toast = document.getElementById("noSearchToast");
+      toast.classList.remove("hidden");
+      if (noSearchTimer) clearTimeout(noSearchTimer);
+      noSearchTimer = setTimeout(() => {
+        hideNoSearchToast();
+      }, 3000);
+    }
+
+    function hideNoSearchToast() {
+      document.getElementById("noSearchToast").classList.add("hidden");
+      if (noSearchTimer) {
+        clearTimeout(noSearchTimer);
+        noSearchTimer = null;
+      }
+    }
+
+    function hasTimelineOrTreatyMatch(keyword) {
+      const kw = keyword.trim().toLowerCase();
+      if (!kw) return false;
+
+      const inEra = timelineUnits.some(unit =>
+        unit.title.toLowerCase().includes(kw) ||
+        unit.items.some(i =>
+          i.year.toLowerCase().includes(kw) ||
+          i.desc.replace(/<[^>]+>/g, "").toLowerCase().includes(kw)
+        )
+      );
+      if (inEra) return true;
+
+      const inTreaty = Array.from(document.querySelectorAll(".treaty-searchable")).some(tr =>
+        tr.innerText.toLowerCase().includes(kw)
+      );
+      return inTreaty;
+    }
+
     function handleSearch(e) {
       e.preventDefault();
       const scope = document.getElementById("searchScope").value;
       const keyword = document.getElementById("searchInput").value.trim();
+      if (!keyword) return;
 
       if (scope === "lecture") {
-        switchView("classroom");
-        if (keyword) {
-          const foundIdx = lectures.findIndex(l =>
-            l.title.includes(keyword) || l.bullets.some(b => b.includes(keyword))
-          );
-          if (foundIdx !== -1) {
-            selectLecture(foundIdx);
-            showNotice(`'${keyword}' 관련 강의인 [${lectures[foundIdx].unit}] 칠판 화면으로 이동했습니다.`);
-          } else {
-            showNotice(`'${keyword}' 키워드와 일치하는 강의를 찾지 못했습니다.`);
-          }
+        const foundIdx = lectures.findIndex(l =>
+          l.title.toLowerCase().includes(keyword.toLowerCase()) ||
+          l.bullets.some(b => b.replace(/<[^>]+>/g, "").toLowerCase().includes(keyword.toLowerCase()))
+        );
+        if (foundIdx !== -1) {
+          switchView("classroom");
+          selectLecture(foundIdx);
+        } else {
+          showNoSearchToast();
         }
-      } else {
+        return;
+      }
+
+      if (hasTimelineOrTreatyMatch(keyword)) {
         switchView("timeline");
         switchSubNote("all");
         renderTimeline("all", keyword);
-        if (keyword) {
-          showNotice(`'${keyword}' 키워드로 핵심 연표 노트를 검색했습니다.`);
+        const firstHighlighted = document.querySelector(".search-highlight-5s");
+        if (firstHighlighted) {
+          firstHighlighted.scrollIntoView({ behavior: "smooth", block: "center" });
         }
+      } else {
+        showNoSearchToast();
       }
-    }
-
-    function quickSearch(keyword) {
-      document.getElementById("searchInput").value = keyword;
-      switchView("timeline");
-      switchSubNote("all");
-      renderTimeline("all", keyword);
-      showNotice(`인기검색어 '${keyword}' 관련 연표 기록을 조회했습니다.`);
     }
 
     function showNotice(msg) {
