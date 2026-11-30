@@ -779,9 +779,9 @@
   <footer class="w-full bg-white border-t border-[#CCCCCC] mt-6 py-4 text-[11px] text-[#666666]">
     <div class="max-w-[1000px] mx-auto px-2 space-y-2">
       <div class="flex flex-wrap items-center gap-2 border-b border-[#EAEAEA] pb-2 text-[#444444]">
-        <button onclick="openPopupWindow('event')" class="hover:underline">회사소개</button>
+        <button onclick="openPopupWindow('about')" class="hover:underline">회사소개</button>
         <span class="text-[#CCCCCC]">|</span>
-        <button onclick="openPopupWindow('signup')" class="hover:underline font-bold">이용약관</button>
+        <button onclick="openPopupWindow('terms')" class="hover:underline font-bold">이용약관</button>
         <span class="text-[#CCCCCC]">|</span>
         <button onclick="openPopupWindow('signup')" class="hover:underline font-bold text-[#0E4B8C]">개인정보취급방침</button>
         <span class="text-[#CCCCCC]">|</span>
@@ -1777,6 +1777,43 @@
               <button type="submit" class="btn-2008-blue px-4 py-1.5 font-bold">1:1 문의 접수</button>
             </div>
           </form>
+        `;
+      } else if (type === "about") {
+        titleEl.textContent = "국사닷컴 회사소개";
+        urlEl.textContent = "http://www.guksadotcom.co.kr/company/about.asp";
+        bodyEl.innerHTML = `
+          <div class="header-glossy text-white px-3 py-2 mb-3 font-bold text-[13px]">▣ 국사닷컴을 소개합니다</div>
+          <div class="space-y-3 text-[12px] leading-relaxed text-[#333333]">
+            <p class="font-bold text-[#0E4B8C] text-[14px]">역사를 알면, 합격이 보입니다.</p>
+            <p>국사닷컴은 수험생 여러분의 한국사 학습을 돕는 온라인 교육 전문 사이트입니다.</p>
+            <p>2008년 현재, 정조 승하 이후부터 현대 대한민국까지의 한국사를 쉽고 체계적으로 정리한 동영상 강의와 핵심 연표, 실전 모의고사를 제공하고 있습니다.</p>
+            <div class="bg-[#F5F5F5] border border-[#DDDDDD] p-3 space-y-1">
+              <p><strong>회사명:</strong> (주)국사닷컴교육</p>
+              <p><strong>설립:</strong> 2001년</p>
+              <p><strong>주요사업:</strong> 한국사 온라인 강의 및 학습 교재 제작</p>
+              <p><strong>학습지원센터:</strong> 여의도·강남</p>
+            </div>
+            <p class="text-[#666666]">국사닷컴은 오늘도 수험생의 든든한 합격 길잡이가 되겠습니다.</p>
+          </div>
+        `;
+      } else if (type === "terms") {
+        titleEl.textContent = "국사닷컴 이용약관";
+        urlEl.textContent = "http://www.guksadotcom.co.kr/member/terms.asp";
+        bodyEl.innerHTML = `
+          <div class="header-glossy text-white px-3 py-2 mb-3 font-bold text-[13px]">▣ 국사닷컴 서비스 이용약관</div>
+          <div class="space-y-3 text-[11px] leading-relaxed text-[#333333]">
+            <p class="font-bold text-[12px]">제1조 (목적)</p>
+            <p>본 약관은 (주)국사닷컴교육이 제공하는 한국사 강의 및 학습 서비스를 이용함에 있어 회사와 회원의 권리·의무 및 책임사항을 정함을 목적으로 합니다.</p>
+            <p class="font-bold text-[12px]">제2조 (회원가입)</p>
+            <p>이용자는 회사가 정한 가입 절차에 따라 회원으로 등록할 수 있으며, 회원정보를 정확하게 기재하여야 합니다.</p>
+            <p class="font-bold text-[12px]">제3조 (강의 이용)</p>
+            <p>회원은 신청한 강좌를 정해진 수강기간 동안 이용할 수 있습니다. 강의 및 교재의 무단 복제·배포·공유를 금합니다.</p>
+            <p class="font-bold text-[12px]">제4조 (회원 준수사항)</p>
+            <p>회원은 타인의 계정을 사용하거나 사이트 운영을 방해하는 행위를 하여서는 안 됩니다.</p>
+            <p class="font-bold text-[12px]">제5조 (서비스 변경 및 문의)</p>
+            <p>회사는 교육 서비스의 개선을 위해 일부 내용을 변경할 수 있으며, 이용 관련 문의는 학습지원센터를 통해 접수합니다.</p>
+            <div class="bg-[#F9F9F9] border border-[#DDDDDD] p-2 text-[#666666]">본 약관은 2008년 1월 1일부터 적용됩니다.</div>
+          </div>
         `;
       } else if (type === "event" || type === "enroll") {
         titleEl.textContent = "2008 특별기획 강좌 수강신청 및 공지";
