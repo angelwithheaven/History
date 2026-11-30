@@ -1531,7 +1531,7 @@
         </div>
       `;
       if (!locked) return cardHtml;
-      return '<div class="relative min-h-[260px] overflow-hidden border border-[#D5D5D5]"><div class="pointer-events-none select-none blur-[5px] opacity-60 p-3" aria-hidden="true">' + cardHtml + '</div><button type="button" onclick="requestExamLogin()" class="absolute inset-0 flex flex-col items-center justify-center bg-white/65 text-center p-4 cursor-pointer"><span class="text-[25px] mb-2">🔒</span><strong class="text-[14px] text-[#123F78]">로그인 후 이용할 수 있습니다.</strong><span class="text-[11px] text-[#555555] mt-1">회원 로그인 후 문제와 정답을 확인하세요.</span></button></div>';
+      return '<div class="relative min-h-[260px] overflow-hidden border border-[#D5D5D5]"><div class="pointer-events-none select-none blur-[5px] opacity-60 p-3" aria-hidden="true">' + cardHtml + '</div><button type="button" onclick="requestExamLogin()" style="font-family: inherit;" class="absolute inset-0 flex flex-col items-center justify-center bg-white/65 text-center p-4 cursor-pointer"><span class="text-[25px] mb-2">🔒</span><strong class="text-[14px] text-[#123F78]">로그인 후 이용할 수 있습니다.</strong><span class="text-[11px] text-[#555555] mt-1">회원 로그인 후 문제와 정답을 확인하세요.</span></button></div>';
     }
 
     function renderExam() {
@@ -1719,7 +1719,7 @@
           <form onsubmit="submitLogin(event)" class="space-y-2.5">
             <div class="flex items-center">
               <label class="w-20 font-bold text-[#444444]">아이디</label>
-              <input id="loginIdInput" type="text" required value="jeguk2008" class="flex-1 border border-[#7F9DB9] px-2 py-1 text-[12px]" />
+              <input id="loginIdInput" type="text" required value="eogkswprnr" class="flex-1 border border-[#7F9DB9] px-2 py-1 text-[12px]" />
             </div>
             <div class="flex items-center">
               <label class="w-20 font-bold text-[#444444]">비밀번호</label>
@@ -1894,7 +1894,7 @@
 
     function submitLogin(e) {
       e.preventDefault();
-      const idVal = document.getElementById("loginIdInput").value.trim() || "jeguk2008";
+      const idVal = document.getElementById("loginIdInput").value.trim() || "eogkswprnr";
       loggedInUser = idVal;
       renderExam();
       const badge = document.getElementById("userStatusBadge");
