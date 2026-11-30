@@ -1218,7 +1218,7 @@
         status: "답변 완료",
         secret: false,
         question: "문효세자(순조)의 성년 즉위와 순조→헌종→철종→고종으로 이어지는 왕위 계승 흐름을 10강으로 정리해 주시니까 모의고사 1번 문제가 바로 풀리네요!",
-        answer: "[곽성섭 선생님] 김*수 학생 소중한 수강후기 고맙습니다! 순조에서 헌종, 철종, 고종으로 이어지는 왕위 계승 흐름과 즉위 배경은 단골 선지이니 꼭 만점 받길 응원합니다!"
+        answer: "곽성섭 선생님: 김*수 학생 소중한 수강후기 고맙습니다! 순조에서 헌종, 철종, 고종으로 이어지는 왕위 계승 흐름과 즉위 배경은 단골 선지이니 꼭 만점 받길 응원합니다!"
       },
       {
         id: 103,
@@ -1590,6 +1590,11 @@
       return `${first}${stars}${last}`;
     }
 
+    function renderQnaAnswer(answer) {
+      const match = answer.match(/^([^:]{1,20}:)\s*(.*)$/);
+      if (!match) return answer;
+      return '<span class="inline-block font-extrabold text-[#0E4B8C] border-b-2 border-[#0E4B8C] mr-1">' + match[1] + '</span>' + match[2];
+    }
     function renderQna() {
       const tbody = document.getElementById("qnaTableBody");
       document.getElementById("qnaCountBadge").textContent = qnaPosts.length;
@@ -1628,7 +1633,7 @@
                 </div>
                 <div class="bg-[#F2F7FF] border border-[#BFD5F2] p-2.5">
                   <div class="text-[11px] font-bold text-[#0E4B8C] mb-1">↳ [곽성섭 선생님 연구실 답변]</div>
-                  <p class="text-[12px] text-[#111111] leading-relaxed">${post.answer}</p>
+                  <p class="text-[12px] text-[#111111] leading-relaxed">${renderQnaAnswer(post.answer)}</p>
                 </div>
               </td>
             </tr>
