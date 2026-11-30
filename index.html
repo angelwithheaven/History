@@ -1709,7 +1709,23 @@
       const urlEl = document.getElementById("xpModalUrl");
       const bodyEl = document.getElementById("xpModalBody");
 
-      if (type === "login") {
+      if (type === "logout") {
+        titleEl.textContent = "국사닷컴 로그아웃";
+        urlEl.textContent = "http://www.guksadotcom.co.kr/member/logout.asp";
+        bodyEl.innerHTML = `
+          <div class="header-glossy text-white px-3 py-2 mb-3 font-bold text-[13px]">
+            ▣ GUKSA.COM 회원 로그아웃
+          </div>
+          <div class="space-y-4">
+            <p class="font-bold text-[13px] text-[#222222]">로그아웃 하시겠습니까?</p>
+            <p class="text-[11px] text-[#666666]">로그아웃하면 회원 전용 서비스 이용이 종료됩니다.</p>
+            <div class="pt-2 border-t border-[#DDDDDD] flex justify-end gap-2">
+              <button type="button" onclick="closePopupWindow()" class="btn-2008-gray px-4 py-1.5 font-bold">아니오</button>
+              <button type="button" onclick="confirmLogout()" class="btn-2008-blue px-4 py-1.5 font-bold">예</button>
+            </div>
+          </div>
+        `;
+      } else if (type === "login") {
         titleEl.textContent = "국사닷컴 회원 로그인";
         urlEl.textContent = "http://www.guksadotcom.co.kr/member/login_pop.asp";
         bodyEl.innerHTML = `
@@ -1897,14 +1913,17 @@
         openPopupWindow("login");
         return;
       }
-      if (!confirm("로그아웃 하시겠습니까?")) return;
+      openPopupWindow("logout");
+    }
 
+    function confirmLogout() {
       loggedInUser = null;
       document.getElementById("userStatusBadge").textContent = "";
       document.getElementById("userStatusBadge").classList.add("hidden");
       document.getElementById("topLoginBtn").textContent = "로그인";
       document.getElementById("examUserName").textContent = "비회원";
       resetExam();
+      closePopupWindow();
       showNotice("로그아웃되었습니다.");
     }
 
