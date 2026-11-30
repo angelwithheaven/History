@@ -1853,12 +1853,20 @@
 
     function renderExam() {
       const grid = document.getElementById("examQuestionsGrid");
-      const pairs = [[examQuestions[0], examQuestions[3]], [examQuestions[1], examQuestions[4]], [examQuestions[2], examQuestions[5]]];
-      grid.innerHTML = pairs.map((pair, pairIndex) =>
-        '<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-5 items-start">' +
-        renderQuestionCard(pair[0], !loggedInUser && pairIndex > 0) +
-        renderQuestionCard(pair[1], !loggedInUser && pairIndex > 0) + '</div>'
-      ).join("");
+      const isMobile = window.matchMedia("(max-width: 640px)").matches;
+      if (isMobile) {
+        grid.innerHTML = examQuestions.map((question, index) =>
+          '<div class="grid grid-cols-1 gap-y-5 items-start">' +
+          renderQuestionCard(question, !loggedInUser && index > 0) + '</div>'
+        ).join("");
+      } else {
+        const pairs = [[examQuestions[0], examQuestions[3]], [examQuestions[1], examQuestions[4]], [examQuestions[2], examQuestions[5]]];
+        grid.innerHTML = pairs.map((pair, pairIndex) =>
+          '<div class="grid grid-cols-1 lg:grid-cols-2 gap-x-6 gap-y-5 items-start">' +
+          renderQuestionCard(pair[0], !loggedInUser && pairIndex > 0) +
+          renderQuestionCard(pair[1], !loggedInUser && pairIndex > 0) + '</div>'
+        ).join("");
+      }
       const actionArea = document.querySelector("#view-exam .exam-sheet > div:last-child");
       if (actionArea) actionArea.innerHTML = loggedInUser
         ? '<button onclick="gradeExam()" class="btn-2008-orange px-6 py-2.5 font-bold text-[13px]">✔ OMR 답안 제출 및 채점·해설 보기</button><button onclick="resetExam()" class="btn-2008-gray px-4 py-2.5 font-bold text-[13px]">시험지 초기화 (다시 풀기)</button>'
