@@ -246,7 +246,7 @@
       </div>
       <div class="flex items-center space-x-2">
         <span id="userStatusBadge" class="text-[#0E4B8C] font-bold hidden"></span>
-        <button onclick="openPopupWindow('login')" id="topLoginBtn" class="hover:underline text-[#333333] font-bold">로그인</button>
+        <button onclick="handleAuthButton()" id="topLoginBtn" class="hover:underline text-[#333333] font-bold">로그인</button>
         <span class="text-[#CCCCCC]">|</span>
         <button onclick="openPopupWindow('signup')" class="hover:underline">회원가입</button>
         <span class="text-[#CCCCCC]">|</span>
@@ -1890,6 +1890,22 @@
 
     function closePopupWindow() {
       document.getElementById("xpModalOverlay").classList.add("hidden");
+    }
+
+    function handleAuthButton() {
+      if (!loggedInUser) {
+        openPopupWindow("login");
+        return;
+      }
+      if (!confirm("로그아웃 하시겠습니까?")) return;
+
+      loggedInUser = null;
+      document.getElementById("userStatusBadge").textContent = "";
+      document.getElementById("userStatusBadge").classList.add("hidden");
+      document.getElementById("topLoginBtn").textContent = "로그인";
+      document.getElementById("examUserName").textContent = "비회원";
+      resetExam();
+      showNotice("로그아웃되었습니다.");
     }
 
     function submitLogin(e) {
