@@ -232,6 +232,323 @@
       background: #BDBDBD;
       border: 1px solid #999999;
     }
+
+    
+    /* 모바일 화면 대응: 데스크톱 레이아웃은 유지하고 작은 화면에서만 재배치 */
+    @media (max-width: 640px) {
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+
+      body {
+        min-width: 320px;
+        font-size: 12px;
+      }
+
+      main {
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      /* 상단 안내·계정 메뉴 */
+      body > div:first-child > div {
+        justify-content: center;
+        text-align: center;
+      }
+
+      body > div:first-child > div > div {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      /* 로고와 검색창 */
+      header > div:first-child {
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      header > div:first-child > div:first-child {
+        justify-content: center;
+      }
+
+      header form {
+        width: 100%;
+        min-width: 0;
+      }
+
+      header form input {
+        min-width: 0;
+      }
+
+      /* 메뉴는 2열로 균등 배치 */
+      .nav-bar-2008 > div {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+      }
+
+      .nav-item-2008 {
+        justify-content: center;
+        min-width: 0;
+        padding: 10px 5px;
+        text-align: center;
+        font-size: 12px;
+      }
+
+      .nav-item-2008 span {
+        white-space: normal;
+      }
+
+      /* 긴 제목·설명 줄바꿈 */
+      #view-classroom,
+      #view-timeline,
+      #view-exam,
+      #view-qna {
+        min-width: 0;
+      }
+
+      #view-classroom .box-2008,
+      #view-timeline .box-2008,
+      #view-exam .exam-sheet,
+      #view-qna .box-2008 {
+        min-width: 0;
+      }
+
+      .blackboard-bg {
+        padding: 12px;
+      }
+
+      .blackboard-bg h2,
+      #boardContent,
+      #teacherComment,
+      #boardExamTip {
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+      }
+
+      /* 플레이어 버튼과 배속 컨트롤 */
+      #view-classroom .bg-\\[\\#E6E6E6\\] {
+        align-items: flex-start;
+      }
+
+      #view-classroom .bg-\\[\\#E6E6E6\\] > div {
+        flex-wrap: wrap;
+      }
+
+      /* 연표 필터 버튼은 여러 줄로 정렬 */
+      #eraSection > div:first-child {
+        align-items: stretch;
+      }
+
+      #eraSection h2,
+      #eraSection p {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      #eraSection > div:first-child > div:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 4px;
+      }
+
+      #eraSection .era-filter-btn {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 6px 5px;
+        font-size: 10px;
+      }
+
+      #timelineContainer > div > div:first-child {
+        align-items: flex-start;
+        flex-wrap: wrap;
+      }
+
+      #timelineContainer > div > div:first-child > div {
+        min-width: 0;
+      }
+
+      #timelineContainer h4 {
+        min-width: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      #timelineContainer > div > div:first-child > button {
+        margin-left: auto;
+      }
+
+      #timelineContainer table th {
+        width: 76px;
+        min-width: 76px;
+        padding-left: 7px;
+        padding-right: 7px;
+      }
+
+      #timelineContainer table td {
+        min-width: 0;
+        padding-left: 9px;
+        padding-right: 9px;
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+      }
+
+      /* 조약 비교표·게시판은 표 구조를 유지하고 내부에서만 가로 스크롤 */
+      #treatySection > div.overflow-x-auto,
+      #view-qna .overflow-x-auto,
+      #view-qna > .box-2008 > div.overflow-x-auto {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      #treatySection table {
+        min-width: 680px;
+      }
+
+      #view-qna table {
+        min-width: 620px;
+      }
+
+      /* 모의고사 */
+      #view-exam .exam-sheet {
+        padding: 12px;
+      }
+
+      #view-exam .exam-sheet > div:first-child > div:first-child {
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 10px;
+      }
+
+      #view-exam .exam-sheet > div:first-child > div:first-child > span:first-child {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      #view-exam .exam-sheet h2 {
+        font-size: 22px;
+      }
+
+      #examQuestionsGrid > div {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      #view-exam .exam-sheet > div:last-child {
+        align-items: stretch;
+      }
+
+      #view-exam .exam-sheet > div:last-child > button {
+        width: 100%;
+      }
+
+      /* Q&A 입력 폼 */
+      #qnaForm,
+      #qnaForm > div,
+      #qnaForm label,
+      #qnaForm input,
+      #qnaForm select,
+      #qnaForm textarea {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      #qnaForm > div:first-child {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      #qnaForm > div:last-child {
+        flex-wrap: wrap;
+      }
+
+      /* 안내 배너·하단 영역 */
+      #noticeBanner > div {
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      #noticeBanner > div > div {
+        min-width: 0;
+        flex-wrap: wrap;
+      }
+
+      footer > div > div:last-child > div:first-child {
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+      }
+
+      footer > div > div:last-child > div:last-child {
+        text-align: left;
+      }
+
+      /* XP 팝업은 화면 안쪽에 고정 */
+      #xpModalOverlay {
+        padding: 10px;
+      }
+
+      #xpModalOverlay > div {
+        width: 100%;
+        max-width: 440px;
+        max-height: calc(100dvh - 20px);
+        overflow-y: auto;
+      }
+
+      #xpModalBody {
+        overflow-wrap: anywhere;
+        word-break: keep-all;
+      }
+
+      #noSearchToast {
+        width: min(300px, calc(100vw - 24px));
+      }
+
+      button,
+      select,
+      input,
+      textarea {
+        max-width: 100%;
+      }
+
+      svg,
+      img,
+      video {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nav-item-2008 {
+        font-size: 11px;
+        padding-left: 3px;
+        padding-right: 3px;
+      }
+
+      #view-classroom .blackboard-bg {
+        padding: 10px;
+      }
+
+      #view-classroom .blackboard-bg h2 {
+        font-size: 15px;
+      }
+
+      #view-classroom .bg-\\[\\#2B2B2B\\] {
+        padding-left: 7px;
+        padding-right: 7px;
+      }
+
+      #view-classroom .bg-\\[\\#2B2B2B\\] > span:last-child {
+        font-size: 9px;
+      }
+    }
+
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
