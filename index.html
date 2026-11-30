@@ -189,7 +189,7 @@
     }
     .exam-bogi-box {
       border: 1px solid #333333;
-      background-color: #FAFAFA;
+      background-color: #FFFFFF;
       position: relative;
     }
 
@@ -1501,25 +1501,25 @@
     function renderExam() {
       const grid = document.getElementById("examQuestionsGrid");
       grid.innerHTML = examQuestions.map((q, idx) => `
-        <div class="border-b border-[#DDDDDD] pb-4 flex flex-col justify-between">
+        <div class="border-b border-[#DDDDDD] pb-5 flex flex-col justify-between">
           <div>
-            <div class="font-bold text-[13.5px] text-[#111111] mb-2">
-              <span class="text-[15px] mr-1">${q.num}.</span>${q.stem} <span class="text-[11px] font-normal text-[#555555]">[${q.points}점]</span>
+            <div class="font-exam text-[15px] sm:text-[16px] text-[#111111] mb-3">
+              <span class="font-bold text-[17px] mr-2">${q.num}.</span>${q.stem} <span class="font-malgun text-[12px] font-normal text-[#555555]">[${q.points}점]</span>
             </div>
 
             ${(q.bogi || q.bogiItems) ? `
-              <div class="exam-bogi-box p-3 mb-2.5 text-[12.5px] text-[#222222]">
-                ${q.bogiItems ? `<div class="text-center font-bold text-[11.5px] tracking-widest mb-1.5">&lt; 보 기 &gt;</div>` : ''}
-                ${q.bogi ? `<p class="leading-relaxed">${q.bogi}</p>` : ''}
+              <div class="exam-bogi-box px-4 py-4 sm:px-5 sm:py-5 mb-3 font-exam text-[14px] sm:text-[15px] text-[#222222]">
+                ${q.bogiItems ? `<div class="text-center font-bold text-[13px] tracking-widest mb-2">&lt; 보 기 &gt;</div>` : ''}
+                ${q.bogi ? `<p class="leading-[1.8] whitespace-pre-line">${q.bogi}</p>` : ''}
                 ${q.bogiItems ? `
-                  <ul class="space-y-1 ${q.bogi ? 'mt-2 pt-2 border-t border-dashed border-[#BBBBBB]' : ''}">
+                  <ul class="space-y-1.5 ${q.bogi ? 'mt-3 pt-3 border-t border-dashed border-[#BBBBBB]' : ''}">
                     ${q.bogiItems.map(bi => `<li>${bi}</li>`).join("")}
                   </ul>
                 ` : ''}
               </div>
             ` : ''}
 
-            <div class="space-y-1.5 text-[12.5px]">
+            <div class="space-y-1.5 text-[13px] font-exam">
               ${q.options.map((opt, oIdx) => `
                 <label class="flex items-start space-x-2 cursor-pointer p-1 rounded-[2px] hover:bg-[#F2F6FC]">
                   <input type="radio" name="exam_q_${idx}" value="${oIdx}" class="mt-1 accent-[#0E4B8C]" />
