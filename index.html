@@ -1595,6 +1595,59 @@
       if (!match) return answer;
       return '<span class="inline-block font-extrabold text-[#0E4B8C] mr-1">' + match[1] + '</span>' + match[2];
     }
+    function cleanSiteText(value) {
+      const el = document.createElement("div");
+      el.innerHTML = String(value || "");
+      return el.textContent.replace(/\s+/g, " ").trim();
+    }
+
+    function makeSiteBasedTAAnswer(question) {
+      const sources = [];
+      lectures.forEach(lecture => {
+        (lecture.bullets || []).forEach(bullet => {
+          const text = cleanSiteText(bullet);
+          if (text) sources.push({ label: lecture.unit + " " + lecture.title, text });
+        });
+        if (lecture.tip) sources.push({ label: lecture.unit + " 출제 포인트", text: cleanSiteText(lecture.tip) });
+      });
+      timelineUnits.forEach(unit => {
+        (unit.items || []).forEach(item => {
+          const text = cleanSiteText(item.year + " " + item.desc);
+          if (text) sources.push({ label: unit.title, text });
+        });
+      });
+      const words = question.toLowerCase()
+        .replace(/[.,!?~…·()[\]{}<>]/g, " ")
+        .split(/\s+/)
+        .map(word => word.replace(/(은|는|이|가|을|를|에|에서|으로|로|와|과|도|만|좀|너무|헷갈려요|헷갈려|알려주세요|궁금해요)$/g, ""))
+        .filter(word => word.length >= 2 && !["해주세요", "무엇", "어떻게", "관련", "내용", "정리"].includes(word));
+      const ranked = sources.map(source => {
+        const lower = source.text.toLowerCase();
+        let score = 0;
+        words.forEach(word => {
+          if (lower.includes(word)) score += Math.min(4, lower.split(word).length - 1) * (word.length >= 3 ? 2 : 1);
+        });
+        return { ...source, score };
+      }).filter(source => source.score > 0).sort((a, b) => b.score - a.score);
+      const selected = [];
+      const seen = new Set();
+      ranked.forEach(source => {
+        if (selected.length < 4 && !seen.has(source.text)) {
+          selected.push(source);
+          seen.add(source.text);
+        }
+      });
+      const staff = ["커피 조교", "공주 조교", "멍멍이 조교"][Math.floor(Math.random() * 3)];
+      if (!selected.length) {
+        return staff + ": 현재 사이트 자료에서 질문과 직접 연결되는 내용을 찾지 못했어요. 질문에 왕 이름이나 사건명, 연도를 조금 더 구체적으로 적어 주시면 자료를 확인하기 쉬워요.";
+      }
+      const lead = /헷갈|정리|차이|순서|어떻게/.test(question)
+        ? "헷갈리는 부분은 자료에 나온 내용을 기준으로 이렇게 정리하면 돼요."
+        : "질문과 관련해 사이트 자료에서 확인되는 내용은 다음과 같아요.";
+      return staff + ": " + lead + "\\n" + selected.map((source, index) => (index + 1) + ". " + source.text).join("\\n") +
+        "\\n자료에 없는 내용은 임의로 덧붙이지 않았어요. 위 항목을 해당 강의와 연표에서 함께 확인해 보세요.";
+    }
+
     function renderQna() {
       const tbody = document.getElementById("qnaTableBody");
       document.getElementById("qnaCountBadge").textContent = qnaPosts.length;
@@ -1663,6 +1716,7 @@
 
       const maskedAuthor = maskKoreanName(rawAuthor);
       const nextId = qnaPosts.length > 0 ? qnaPosts[0].id + 1 : 106;
+      const answer = makeSiteBasedTAAnswer(title + " " + question);
 
       qnaPosts.unshift({
         id: nextId,
@@ -1673,7 +1727,7 @@
         status: "답변 완료",
         secret: secret,
         question: question,
-        answer: `${["커피 조교", "공주 조교", "멍멍이 조교"][Math.floor(Math.random() * 3)]}: 질문해 주신 내용은 관련 연표와 조약 자료를 기준으로 연구실에서 검토 중입니다. 추가 궁금한 점은 언제든 다시 남겨 주세요.`
+        answer: answer
       });
 
       openPostId = nextId;
