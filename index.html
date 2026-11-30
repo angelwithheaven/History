@@ -1126,7 +1126,7 @@
     ];
 
     // =========================================================================
-    // 3. 평가원 스타일 5지선다 실전 모의고사 데이터 (7문항)
+    // 3. 평가원 스타일 5지선다 실전 모의고사 데이터 (6문항)
     // =========================================================================
     const examQuestions = [
       {
@@ -1478,7 +1478,7 @@
         expEl.classList.remove("hidden");
 
         if (!checked) {
-          expEl.className = "mt-3 p-2.5 font-malgun text-[12px] whitespace-pre-line bg-[#FFF8F2] border border-[#F0C36D] text-[#8A4B00]";
+          expEl.className = "exam-explanation";
           expEl.textContent = `[미표기 오답] 답안을 선택하지 않았습니다.\n${q.explanation}`;
           return;
         }
@@ -1486,10 +1486,10 @@
         const val = parseInt(checked.value, 10);
         if (val === q.answer) {
           correctCount++;
-          expEl.className = "mt-3 p-2.5 font-malgun text-[12px] whitespace-pre-line bg-[#F0FAF0] border border-[#8CD18C] text-[#005500]";
+          expEl.className = "exam-explanation";
           expEl.textContent = `[정답 ○] 잘 풀었습니다!\n${q.explanation}`;
         } else {
-          expEl.className = "mt-3 p-2.5 font-malgun text-[12px] whitespace-pre-line bg-[#FFF2F2] border border-[#E69999] text-[#990000]";
+          expEl.className = "exam-explanation";
           expEl.textContent = `[오답 ✕] 선택하신 번호는 오답입니다.\n${q.explanation}`;
         }
       });
