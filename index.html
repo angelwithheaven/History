@@ -783,7 +783,7 @@
         <span class="text-[#CCCCCC]">|</span>
         <button onclick="openPopupWindow('terms')" class="hover:underline font-bold">이용약관</button>
         <span class="text-[#CCCCCC]">|</span>
-        <button onclick="openPopupWindow('signup')" class="hover:underline font-bold text-[#0E4B8C]">개인정보취급방침</button>
+        <button onclick="openPopupWindow('privacy')" class="hover:underline font-bold text-[#0E4B8C]">개인정보취급방침</button>
         <span class="text-[#CCCCCC]">|</span>
         <button onclick="openPopupWindow('inquiry')" class="hover:underline">1:1 학습문의</button>
         <span class="text-[#CCCCCC]">|</span>
@@ -1088,7 +1088,7 @@
           { year: "1970~1980년대", desc: "민주화와 산업 성장이 함께 이어지는 가운데 <strong>1988년 서울 올림픽</strong> 개최로 경복궁 등 궁궐의 흔적과 현대 도시가 어우러진 서울의 모습이 세계에 알려짐." },
           { year: "1990~1997년", desc: "1990년 경제 성장 정점(유사 버블 경제 형성) → <strong>1997년 IMF 외환위기</strong> 당시 황실이 자진해서 금을 대량으로 헌납함." },
           { year: "2002년", desc: "한일 우호적 외교 관계 조성 차원에서 <strong>한일 공동 월드컵 개최</strong> 및 대한민국 4강 진출 달성." },
-          { year: "2008년 현재", desc: "헌법 제1조에 명시된 <strong>민주주의·의회내각제 기반 입헌군주국</strong>(국가원수: 황제, 주권자: 국민, 실질적 통치권: 의회와 내각)으로 자리매김함." }
+          { year: "2008년 현재", desc: "<strong>민주주의·의회내각제 기반 입헌군주국</strong>으로 자리매김함. <div class='mt-2 border-l-2 border-[#B08D57] pl-3 space-y-1 text-[#5B482B]'><p class='font-bold'>대한민국 헌법 제1조</p><p>제1항. 대한민국은 민주주의를 기본으로 하는 입헌군주국이다.</p><p>제2항. 대한민국의 주권은 국민에게 있고, 모든 권력은 국민으로부터 나온다.</p></div>" }
         ]
       }
     ];
@@ -1796,6 +1796,25 @@
             <p class="text-[#666666]">국사닷컴은 오늘도 수험생의 든든한 합격 길잡이가 되겠습니다.</p>
           </div>
         `;
+      } else if (type === "privacy") {
+        titleEl.textContent = "국사닷컴 개인정보취급방침";
+        urlEl.textContent = "http://www.guksadotcom.co.kr/member/privacy.asp";
+        bodyEl.innerHTML = `
+          <div class="header-glossy text-white px-3 py-2 mb-3 font-bold text-[13px]">▣ 개인정보취급방침</div>
+          <div class="space-y-3 text-[11px] leading-relaxed text-[#333333]">
+            <p>국사닷컴은 회원 여러분의 개인정보를 소중히 여기며, 안전하게 보호하기 위해 다음과 같이 관리합니다.</p>
+            <p class="font-bold text-[12px]">제1조 (수집하는 개인정보)</p>
+            <p>회원가입 및 강의 이용을 위해 성명, 아이디, 연락처, 이메일 등 필요한 최소한의 정보를 수집합니다.</p>
+            <p class="font-bold text-[12px]">제2조 (이용 목적)</p>
+            <p>수집한 정보는 회원 확인, 강의 제공, 학습 상담 및 공지 전달을 위해서만 이용합니다.</p>
+            <p class="font-bold text-[12px]">제3조 (개인정보의 보호)</p>
+            <p>회원의 개인정보는 관련 업무 담당자만 열람할 수 있으며, 회원의 동의 없이 외부에 제공하지 않습니다. 단, 법령에 정한 경우는 예외로 합니다.</p>
+            <p class="font-bold text-[12px]">제4조 (열람·정정 및 탈퇴)</p>
+            <p>회원은 언제든지 본인의 개인정보를 확인·정정하거나 회원 탈퇴를 요청할 수 있습니다.</p>
+            <p class="text-[#666666] border-t border-[#DDDDDD] pt-2">본 방침은 2008년 1월 1일부터 적용됩니다.</p>
+          </div>
+        `;
+
       } else if (type === "terms") {
         titleEl.textContent = "국사닷컴 이용약관";
         urlEl.textContent = "http://www.guksadotcom.co.kr/member/terms.asp";
