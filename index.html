@@ -1896,6 +1896,7 @@
       e.preventDefault();
       const idVal = document.getElementById("loginIdInput").value.trim() || "jeguk2008";
       loggedInUser = idVal;
+      renderExam();
       const badge = document.getElementById("userStatusBadge");
       badge.textContent = `[${idVal}님 환영합니다]`;
       badge.classList.remove("hidden");
