@@ -281,18 +281,18 @@
 
       <!-- 검색창 (인기검색어 삭제됨) -->
       <div class="w-full md:w-auto flex flex-col items-end">
-        <form onsubmit="handleSearch(event)" class="flex items-center border-2 border-[#0E4B8C] bg-white">
-          <select id="searchScope" class="text-[11px] bg-[#F7F7F7] border-r border-[#CCCCCC] px-1.5 py-1.5 text-[#333333] outline-none">
+        <form onsubmit="handleSearch(event)" class="flex flex-nowrap items-center border-2 border-[#0E4B8C] bg-white w-full md:w-auto shrink-0">
+          <select id="searchScope" class="text-[11px] whitespace-nowrap shrink-0 bg-[#F7F7F7] border-r border-[#CCCCCC] px-1.5 h-9 text-[#333333] outline-none">
             <option value="timeline">연표·조약검색</option>
             <option value="lecture">10강 강의검색</option>
           </select>
           <input
             id="searchInput"
             type="text"
-            placeholder="연표·조약 키워드 입력"
-            class="px-2 py-1 text-[12px] w-48 sm:w-56 outline-none"
+            placeholder="추천: 광무개혁 · 고종 · 독도 · 강화도조약"
+            class="px-2 h-9 text-[12px] min-w-0 flex-1 w-48 sm:w-56 outline-none"
           />
-          <button type="submit" class="header-glossy text-white font-bold px-3 py-1.5 text-[12px] hover:opacity-95">
+          <button type="submit" class="header-glossy text-white font-bold px-3 h-9 text-[12px] whitespace-nowrap shrink-0 hover:opacity-95">
             검색
           </button>
         </form>
