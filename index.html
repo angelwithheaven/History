@@ -1593,7 +1593,7 @@
     function renderQnaAnswer(answer) {
       const match = answer.match(/^([^:]{1,20}:)\s*(.*)$/);
       if (!match) return answer;
-      return '<span class="inline-block font-extrabold text-[#0E4B8C] border-b-2 border-[#0E4B8C] mr-1">' + match[1] + '</span>' + match[2];
+      return '<span class="inline-block font-extrabold text-[#0E4B8C] mr-1">' + match[1] + '</span>' + match[2];
     }
     function renderQna() {
       const tbody = document.getElementById("qnaTableBody");
