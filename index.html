@@ -625,13 +625,12 @@
               각 단원 우측의 [판서 강의로 이동] 버튼을 누르면 해당 시대의 칠판 판서 강의로 바로 이동합니다.
             </p>
           </div>
-          <div class="flex flex-wrap gap-1 text-[11px]">
-            <button onclick="filterEra('1')" class="era-filter-btn btn-2008-blue px-2 py-1 font-bold" data-era="1">1800~1890</button>
-            <button onclick="filterEra('2')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="2">1890~1900</button>
-            <button onclick="filterEra('3')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="3">1905~1920</button>
-            <button onclick="filterEra('4')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="4">1920~1945</button>
-            <button onclick="filterEra('5')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="5">1950~1970</button>
-            <button onclick="filterEra('6')" class="era-filter-btn btn-2008-gray px-2 py-1" data-era="6">1970~2008</button>
+          <div class="flex flex-nowrap items-center gap-0.5 text-[9px] sm:text-[10px] shrink-0 whitespace-nowrap">
+            <button onclick="filterEra('early')" class="era-filter-btn btn-2008-blue px-1.5 py-1 font-bold whitespace-nowrap" data-era="early">1800~1900</button>
+            <button onclick="filterEra('3')" class="era-filter-btn btn-2008-gray px-1.5 py-1 whitespace-nowrap" data-era="3">1905~1920</button>
+            <button onclick="filterEra('4')" class="era-filter-btn btn-2008-gray px-1.5 py-1 whitespace-nowrap" data-era="4">1920~1945</button>
+            <button onclick="filterEra('5')" class="era-filter-btn btn-2008-gray px-1.5 py-1 whitespace-nowrap" data-era="5">1950~1970</button>
+            <button onclick="filterEra('6')" class="era-filter-btn btn-2008-gray px-1.5 py-1 whitespace-nowrap" data-era="6">1970~2008</button>
           </div>
         </div>
 
@@ -1413,7 +1412,9 @@
 
       const filtered = filter === "all"
         ? timelineUnits
-        : timelineUnits.filter(unit => unit.era === filter);
+        : filter === "early"
+          ? timelineUnits.filter(unit => unit.era === "1" || unit.era === "2")
+          : timelineUnits.filter(unit => unit.era === filter);
 
       const eraToLectureMap = { "1": 0, "2": 2, "3": 5, "4": 7, "5": 9, "6": 9 };
 
