@@ -1668,7 +1668,7 @@
         status: "검토 중",
         secret: secret,
         question: question,
-        answer: "(공주 조교): 질문해 주신 내용은 관련 연표와 조약 자료를 기준으로 연구실에서 검토를 완료하였습니다. 추가 궁금한 점은 언제든 다시 남겨 주세요."
+        answer: `(${["O형 조교","공주 조교","야근 조교"][Math.floor(Math.random()*3)]}): 질문해 주신 내용은 관련 연표와 조약 자료를 기준으로 검토 중입니다. 확인이 완료되는 대로 답변드리겠습니다.`
       });
 
       openPostId = nextId;
